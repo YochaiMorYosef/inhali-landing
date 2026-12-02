@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inhali · Lollipop: the hands-free inhaler kids actually want to use</title>
+<meta name="description" content="Inhali (Inhalimed Ltd.) is building Lollipop, the first intra-oral, hands-free inhaler with sensor-timed dosing. Raising a $2M Seed.">
+<meta property="og:title" content="Inhali · Children breathe easy">
+<meta property="og:description" content="Lollipop: the first intra-oral, hands-free inhaler with sensor-timed, precision dosing. Raising a $2M Seed.">
+<meta property="og:image" content="assets/img/hero-poster.jpg">
+<link rel="icon" href="assets/img/inhali-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="#top" class="nav__logo" aria-label="Inhali home"><img src="assets/img/inhali-logo.png" alt="Inhali" width="120" height="67"></a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#problem" data-i18n="nav.problem">Problem</a>
+      <a href="#product" data-i18n="nav.product">Lollipop</a>
+      <a href="#market" data-i18n="nav.market">Market</a>
+      <a href="#business" data-i18n="nav.business">Business</a>
+      <a href="#team" data-i18n="nav.team">Team</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="lang" id="langToggle" type="button" aria-label="Switch language"><span data-l="en">EN</span><span data-l="he">עב</span></button>
+      <a href="#invest" class="btn btn--sm btn--coral" data-i18n="nav.invest">Invest</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+  <div class="wrap hero__in">
+    <div class="hero__copy reveal">
+      <span class="pill" data-i18n="hero.pill">Raising a $2M Seed · via ExitValley</span>
+      <h1 class="hero__title" data-i18n-html="hero.title">Children <em>breathe</em> easy.</h1>
+      <p class="hero__lede" data-i18n="hero.lede">Meet Lollipop: the first intra-oral, hands-free inhaler. Consumer-grade ease, pharma-grade dose precision, and a design kids actually want to use.</p>
+      <div class="hero__cta">
+        <a href="#invest" class="btn btn--coral" data-i18n="hero.cta1">Invest in Inhali</a>
+        <button type="button" class="btn btn--ghost js-film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-i18n="hero.cta2">Watch the film</span></button>
+      </div>
+    </div>
+    <div class="hero__media reveal">
+      <div class="film">
+        <video class="film__loop" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg">
+          <source src="assets/video/hero-loop.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="film__play js-film" aria-label="Play full film">
+          <span class="film__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="film__label" data-i18n="hero.film">Play the 90-second film</span>
+        </button>
+      </div>
+      <img class="hero__device" src="assets/img/lolli-pink-angle.webp" alt="" aria-hidden="true">
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="stats reveal">
+      <li><b><span class="count" data-to="44">44</span>M+</b><span data-i18n="stats.1">U.S. asthma &amp; COPD patients</span></li>
+      <li><b>$<span class="count" data-to="15">15</span>B</b><span data-i18n="stats.2">inhaler market ripe for disruption</span></li>
+      <li><b>~<span class="count" data-to="6">6</span>×</b><span data-i18n="stats.3">gross margin at a consumer price</span></li>
+      <li><b>510(k)</b><span data-i18n="stats.4">FDA path with no clinical trial required</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="sec sec--cream" id="problem">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="tag tag--coral" data-i18n="problem.tag">The problem</span>
+      <h2 data-i18n-html="problem.title">Old tech, <em class="coral">bad usability.</em></h2>
+      <p data-i18n="problem.lede">Home treatment for asthma and COPD still runs on 1960s inhalers and 1990s nebulizers. They are hard to use correctly, especially for children, so treatment is inconsistent and adherence is low.</p>
+    </header>
+    <div class="problem">
+      <div class="problem__pics reveal">
+        <figure><img src="assets/img/problem-spacer.webp" alt="Child using an inhaler with a bulky spacer" loading="lazy"><figcaption><b data-i18n="problem.inhaler">Inhaler</b><span data-i18n="problem.inhalerYear">1960s technology</span></figcaption></figure>
+        <figure><img src="assets/img/problem-nebulizer.webp" alt="Child wearing a nebulizer face mask" loading="lazy"><figcaption><b data-i18n="problem.neb">Nebulizer</b><span data-i18n="problem.nebYear">1990s technology</span></figcaption></figure>
+      </div>
+      <ul class="pains reveal">
+        <li><i>✕</i><div><b data-i18n="pain.1t">Manual coordination</b><span data-i18n="pain.1d">Success depends on the patient timing the dose with the breath.</span></div></li>
+        <li><i>✕</i><div><b data-i18n="pain.2t">Bulky add-ons</b><span data-i18n="pain.2d">Face masks, spacers and bottles that kids resist.</span></div></li>
+        <li><i>✕</i><div><b data-i18n="pain.3t">Imprecise dosing</b><span data-i18n="pain.3d">Delivery varies from one use to the next.</span></div></li>
+        <li><i>✕</i><div><b data-i18n="pain.4t">No data</b><span data-i18n="pain.4d">Mechanical devices with no controls and limited eHealth.</span></div></li>
+      </ul>
+    </div>
+    <div class="bigstats reveal">
+      <div><b>&gt;<span class="count" data-to="80">80</span>%</b><span data-i18n="big.1">of the medication is lost outside the lungs with today’s devices</span></div>
+      <div><b>&lt;<span class="count" data-to="20">20</span>%</b><span data-i18n="big.2">of patients use a spacer as their protocol requires</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section class="sec" id="product">
+  <div class="wrap">
+    <header class="sec__head center reveal">
+      <span class="tag tag--teal" data-i18n="product.tag">The product</span>
+      <h2 data-i18n-html="product.title">Introducing <em class="teal">Lollipop.</em></h2>
+      <p data-i18n="product.lede">A next-generation, intra-oral inhaler. Hold it like a lollipop, breathe normally, and a sensor releases a precise dose in sync with the breath. No mask, no spacer, no coordination.</p>
+    </header>
+    <div class="product">
+      <div class="product__stage reveal">
+        <div class="stage">
+          <span class="stage__ring" aria-hidden="true"></span>
+          <img id="deviceImg" src="assets/img/lolli-blue-angle.webp" alt="Lollipop inhaler, render" width="375" height="759">
+        </div>
+        <div class="swatches" role="group" aria-label="Device color">
+          <button type="button" class="sw sw--blue is-on" data-src="assets/img/lolli-blue-angle.webp" aria-label="Ocean blue"></button>
+          <button type="button" class="sw sw--pink" data-src="assets/img/lolli-pink-angle.webp" aria-label="Berry pink"></button>
+        </div>
+      </div>
+      <ul class="features">
+        <li class="reveal"><span class="ico">✋</span><div><h3 data-i18n="feat.1t">Hands-free ergonomics</h3><p data-i18n="feat.1d">The only hands-free, intra-oral design. No mask, no bottle, no spacer.</p></div></li>
+        <li class="reveal"><span class="ico">◎</span><div><h3 data-i18n="feat.2t">Automatic sensor timing</h3><p data-i18n="feat.2d">The dose is released in sync with normal breathing, with no manual coordination.</p></div></li>
+        <li class="reveal"><span class="ico">◆</span><div><h3 data-i18n="feat.3t">Precision dose, &gt;30% delivery</h3><p data-i18n="feat.3d">Device-controlled, micro-sized nebulization designed for consistent delivery to the lungs.</p></div></li>
+        <li class="reveal"><span class="ico">⟲</span><div><h3 data-i18n="feat.4t">Replaceable cartridges</h3><p data-i18n="feat.4d">A versatile, modular cartridge system, built as a platform for multiple formats.</p></div></li>
+        <li class="reveal"><span class="ico">◉</span><div><h3 data-i18n="feat.5t">eHealth native</h3><p data-i18n="feat.5d">Dose tracking and compliance monitoring, with AI analysis on the roadmap.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec sec--teal how">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="tag tag--light" data-i18n="how.tag">How it works</span>
+      <h2 data-i18n="how.title">Three steps. Zero technique.</h2>
+    </header>
+    <ol class="steps">
+      <li class="reveal"><span class="steps__n">1</span><h3 data-i18n="how.1t">Click in a cartridge</h3><p data-i18n="how.1d">Fill it with standard medication, or use a pre-filled cartridge in the future.</p></li>
+      <li class="reveal"><span class="steps__n">2</span><h3 data-i18n="how.2t">Breathe normally</h3><p data-i18n="how.2d">Place it in the mouth and breathe. Sensors detect each inhalation.</p></li>
+      <li class="reveal"><span class="steps__n">3</span><h3 data-i18n="how.3t">Precise dose, logged</h3><p data-i18n="how.3d">The dose is delivered automatically and recorded in the companion app.</p></li>
+    </ol>
+    <div class="how__kit reveal">
+      <figure><img src="assets/img/kit-case.webp" alt="Lollipop device in its travel case" loading="lazy"><figcaption data-i18n="how.kit1">Pocket-size kit for life on the move</figcaption></figure>
+      <figure><img src="assets/img/kit-cartridges.webp" alt="Tray of replaceable cartridges" loading="lazy"><figcaption data-i18n="how.kit2">Replaceable cartridges: the recurring revenue engine</figcaption></figure>
+      <figure class="light"><img src="assets/img/ai-model.webp" alt="Diagram of sensor data feeding a machine-learning model" loading="lazy"><figcaption data-i18n="how.kit3">Sensor data opens the door to AI prediction of exacerbations</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="sec sec--cream" id="market">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="tag tag--coral" data-i18n="market.tag">The opportunity</span>
+      <h2 data-i18n-html="market.title">A <em class="coral">lifelong</em>, repeat-purchase market.</h2>
+      <p data-i18n="market.lede">Chronic patients are lifetime customers, and the category still runs on decades-old hardware.</p>
+    </header>
+    <div class="mcards">
+      <div class="mcard mcard--pink reveal"><span data-i18n="market.c1t">Asthma</span><b><span class="count" data-to="25">25</span>M+</b><p data-i18n="market.c1d">U.S. patients. The #1 chronic illness in children, with about 5M U.S. children affected.</p></div>
+      <div class="mcard mcard--teal reveal"><span data-i18n="market.c2t">COPD</span><b><span class="count" data-to="16">16</span>M</b><p data-i18n="market.c2d">U.S. adults diagnosed. 10% of adults over 65, with repeat medication use.</p></div>
+      <div class="mcard mcard--ink reveal"><span data-i18n="market.c3t">Smart inhalers</span><b>$<span class="count" data-to="2">2</span>B</b><p data-i18n="market.c3d">A segment growing at about 15% CAGR, alongside the fast-growing home healthcare market.</p></div>
+    </div>
+    <h3 class="ladder__title reveal" data-i18n="ladder.title">One platform, three markets</h3>
+    <ol class="ladder">
+      <li class="reveal"><span class="ladder__when" data-i18n="ladder.1w">Now · MVP 2027</span><b>$900M</b><p data-i18n="ladder.1d">Generic nebulizer market, growing 10% CAGR. User-refill device, FDA 510(k).</p></li>
+      <li class="reveal"><span class="ladder__when" data-i18n="ladder.2w">Next</span><b>$1.2B</b><p data-i18n="ladder.2d">Drug-device combination nebulizers, through pharma joint ventures.</p></li>
+      <li class="reveal"><span class="ladder__when" data-i18n="ladder.3w">Future · disruption</span><b>$15B</b><p data-i18n="ladder.3d">Pre-filled inhaler market, with cartridges under established pharma labels.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- BUSINESS -->
+<section class="sec" id="business">
+  <div class="wrap biz">
+    <div class="biz__copy reveal">
+      <span class="tag tag--teal" data-i18n="biz.tag">Business model</span>
+      <h2 data-i18n-html="biz.title">Premium experience, <em class="teal">mid-market price.</em></h2>
+      <p data-i18n="biz.lede">A “razor and blades” model: an electronic base plus replaceable cartridges. Sold direct to consumers online and over the counter in pharmacy chains, and later through pharma partnerships.</p>
+      <ul class="kpis">
+        <li><b>$190</b><span data-i18n="biz.k1">list price</span></li>
+        <li><b>~$30</b><span data-i18n="biz.k2">COGS</span></li>
+        <li><b>~6×</b><span data-i18n="biz.k3">gross margin</span></li>
+      </ul>
+    </div>
+    <div class="bars reveal" role="img" aria-label="Price comparison: Philips InnoSpire $390, Pari Velox $300, Omron MicroAir $187, Beurer $150, Generic OEM $90, Inhali $190">
+      <h3 data-i18n="biz.chart">Nebulizer list prices</h3>
+      <div class="bar" style="--v:390"><span>Philips InnoSpire</span><i></i><b>$390</b></div>
+      <div class="bar" style="--v:300"><span>Pari Velox</span><i></i><b>$300</b></div>
+      <div class="bar bar--us" style="--v:190"><span>Inhali Lollipop</span><i></i><b>$190</b></div>
+      <div class="bar" style="--v:187"><span>Omron MicroAir</span><i></i><b>$187</b></div>
+      <div class="bar" style="--v:150"><span>Beurer</span><i></i><b>$150</b></div>
+      <div class="bar" style="--v:90"><span>Generic OEM</span><i></i><b>$90</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="sec sec--cream" id="roadmap">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="tag tag--coral" data-i18n="road.tag">Roadmap</span>
+      <h2 data-i18n="road.title">A fast, de-risked path to market.</h2>
+    </header>
+    <ol class="road reveal">
+      <li class="done"><b>2025</b><h3 data-i18n="road.1t">Pre-Seed $1M</h3><p data-i18n="road.1d">PoC prototype</p></li>
+      <li class="now"><b>2026</b><h3 data-i18n="road.2t">Clinical PoC</h3><p data-i18n="road.2d">MVP refill · Leumit LOI</p><span class="here" data-i18n="road.here">We are here</span></li>
+      <li><b>2027</b><h3 data-i18n="road.3t">Seed $2M · FDA 510(k)</h3><p data-i18n="road.3d">Manufacturing · validation</p></li>
+      <li><b>2028–29</b><h3 data-i18n="road.4t">Sales in Israel &amp; the U.S.</h3><p data-i18n="road.4d">Pre-filled model PoC</p></li>
+      <li><b>2030</b><h3 data-i18n="road.5t">Market expansion</h3><p data-i18n="road.5d">Pre-filled cartridge deal</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="sec" id="team">
+  <div class="wrap">
+    <header class="sec__head center reveal">
+      <span class="tag tag--teal" data-i18n="team.tag">The team</span>
+      <h2 data-i18n="team.title">Founders who have done it before.</h2>
+    </header>
+    <div class="team">
+      <article class="person reveal">
+        <img src="assets/img/team-oron.webp" alt="Dr. Oron Zachar" width="500" height="500">
+        <div>
+          <h3 data-i18n="team.1n">Dr. Oron Zachar</h3>
+          <span class="role" data-i18n="team.1r">Co-founder &amp; CEO</span>
+          <p data-i18n="team.1d">PhD in Physics (UCLA). Founded and ran a medical device startup through FDA/CE registration, clinical trials and an IP exit. More than 20 granted patents.</p>
+          <div class="logos"><img src="assets/img/logo-ucla.png" alt="UCLA"><img src="assets/img/logo-biovo.png" alt="Biovo Technologies"></div>
+        </div>
+      </article>
+      <article class="person reveal">
+        <img src="assets/img/team-eizik.webp" alt="Eizik Amar" width="500" height="500">
+        <div>
+          <h3 data-i18n="team.2n">Eizik Amar</h3>
+          <span class="role" data-i18n="team.2r">Co-founder, COO &amp; VP Engineering</span>
+          <p data-i18n="team.2d">Takes medical devices from concept through engineering design to serial manufacturing, and has delivered FDA/CE registration.</p>
+          <div class="logos"><img src="assets/img/logo-fize.png" alt="FIZE Medical"><img src="assets/img/logo-biovo.png" alt="Biovo Technologies"></div>
+        </div>
+      </article>
+    </div>
+    <div class="backed reveal">
+      <span data-i18n="team.backed">Backed &amp; supported by</span>
+      <b data-i18n="team.b1">eHealth Ventures (EHV) incubator</b>
+      <b data-i18n="team.b2">Leumit Health Care innovation</b>
+      <b data-i18n="team.b3">PCT patents filed</b>
+    </div>
+  </div>
+</section>
+
+<!-- INVEST -->
+<section class="sec invest" id="invest">
+  <div class="wrap">
+    <div class="invest__card reveal">
+      <div class="invest__head">
+        <span class="tag tag--light" data-i18n="inv.tag">Investment opportunity</span>
+        <h2 data-i18n="inv.title">Raising a $2M Seed</h2>
+        <p data-i18n="inv.lede">To reach FDA 510(k) clearance and first sales. Fast de-risking and time to market (2027–2028).</p>
+      </div>
+      <div class="invest__cols">
+        <div>
+          <h3 data-i18n="inv.c1">The promise</h3>
+          <ul class="checks">
+            <li data-i18n="inv.p1">Fast FDA 510(k): no clinical trial, non-sterile path</li>
+            <li data-i18n="inv.p2">High value proposition for patients and doctors alike</li>
+            <li data-i18n="inv.p3">Fast go-to-market: B2C online and pharmacy chains</li>
+            <li data-i18n="inv.p4">Lifelong customers with chronic, repeat purchases</li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-i18n="inv.c2">Progress so far</h3>
+          <ul class="checks checks--done">
+            <li data-i18n="inv.d1">$1M Pre-Seed (eHealth Ventures)</li>
+            <li data-i18n="inv.d2">Functional prototype built and demoed; MVP design freeze</li>
+            <li data-i18n="inv.d3">FDA path defined: 510(k) targeted within 10 months</li>
+            <li data-i18n="inv.d4">Strategic support from Leumit Health Care</li>
+            <li data-i18n="inv.d5">IP protection: PCT applications filed</li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-i18n="inv.c3">Use of funds</h3>
+          <ul class="funds">
+            <li data-i18n="inv.f1">FDA approval for the MVP</li>
+            <li data-i18n="inv.f2">Manufacturing setup</li>
+            <li data-i18n="inv.f3">Clinical validation</li>
+            <li data-i18n="inv.f4">Pilot market launch in Israel</li>
+            <li data-i18n="inv.f5">2nd product development</li>
+          </ul>
+        </div>
+      </div>
+      <div class="invest__cta">
+        <a class="btn btn--coral btn--lg" href="https://www.exitvalley.com/" target="_blank" rel="noopener" id="evLink" data-i18n="inv.cta">Invest via ExitValley</a>
+        <a class="btn btn--ghost-light" href="mailto:oron@inhalimed.com" data-i18n="inv.contact">Talk to the founders</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <img src="assets/img/inhali-logo.png" alt="Inhali" width="110" height="61">
+      <p data-i18n="foot.co">Inhalimed Ltd. · Tel Aviv, Israel</p>
+      <p><a href="mailto:oron@inhalimed.com">oron@inhalimed.com</a> · <a href="https://www.inhalimed.com/" target="_blank" rel="noopener">inhalimed.com</a></p>
+    </div>
+    <p class="foot__legal" data-i18n="foot.legal">Lollipop is an investigational device in development and has not been cleared or approved by the FDA or any other regulator. This page is for information only and is not an offer to sell or a solicitation of an offer to buy securities. Any investment is made solely through the ExitValley platform under its terms and risk disclosures. Statements about the future, including market sizes, timelines and regulatory paths, are forward-looking and may not occur. Investing in early-stage companies carries a high risk, including loss of the entire investment.</p>
+  </div>
+  <div class="wrap foot__bot">© 2026 Inhalimed Ltd.</div>
+</footer>
+
+<!-- FILM MODAL -->
+<dialog class="modal" id="filmModal" aria-label="Lollipop film">
+  <button type="button" class="modal__x" id="filmClose" aria-label="Close">×</button>
+  <video id="filmVideo" controls playsinline preload="none" poster="assets/img/hero-poster.jpg">
+    <source src="assets/video/lollipop-film.mp4" type="video/mp4">
+  </video>
+</dialog>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

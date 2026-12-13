@@ -111,8 +111,13 @@
       <div class="product__stage reveal">
         <div class="stage">
           <span class="stage__ring" aria-hidden="true"></span>
-          <img id="deviceImg" src="assets/img/lolli2-top-mint.webp" alt="Lollipop inhaler, industrial design render" width="760" height="460">
+          <div class="dev" id="dev">
+            <img id="deviceImg" src="assets/img/lolli2-top-mint.webp" alt="Lollipop inhaler, industrial design render" width="771" height="470">
+            <div class="dev__scr"><canvas id="devScreen" width="600" height="600" aria-hidden="true"></canvas></div>
+          </div>
+          <button type="button" class="dev__hit" id="devHit" aria-label="Press and hold to inhale"></button>
         </div>
+        <p class="dev__hint" id="devHint" data-i18n="dev.hint">Press &amp; hold the device to inhale</p>
         <div class="swatches" role="group" aria-label="Device color">
           <button type="button" class="sw sw--mint is-on" data-src="assets/img/lolli2-top-mint.webp" aria-label="Mint"></button>
           <button type="button" class="sw sw--white" data-src="assets/img/lolli2-top-white.webp" aria-label="Pearl white"></button>
@@ -322,5 +327,6 @@
 
 <script src="assets/i18n.js"></script>
 <script src="assets/main.js"></script>
+<script src="assets/screen.js"></script>
 </body>
 </html>

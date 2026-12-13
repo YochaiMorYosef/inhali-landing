@@ -361,3 +361,4 @@ html[dir="rtl"] .hero__device{transform:rotate(8deg) scaleX(-1)}
   .product__sim{position:static}
   .product__sim #simCanvas{height:210px}
 }
+.how__kit figure.case img{object-fit:contain;padding:3% 0}

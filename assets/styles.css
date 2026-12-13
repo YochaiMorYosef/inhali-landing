@@ -347,3 +347,17 @@ html[dir="rtl"] .hero__device{transform:rotate(8deg) scaleX(-1)}
 @media (max-width:1000px){.product__stage{position:static}}
 @media (max-width:620px){.sim{padding:16px}.sim__ctrl{grid-template-columns:1fr}.check{max-width:none}#simCanvas{height:190px}}
 @media (prefers-reduced-motion:reduce){.hold.is-down .hold__dot{animation:none}}
+
+/* layout: product + bullets left, simulator right (stacked on mobile: product, sim, bullets) */
+.product{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"stage sim" "feat sim";gap:28px 48px;align-items:start}
+.product__stage{grid-area:stage}
+.features{grid-area:feat}
+.product__sim{grid-area:sim;position:sticky;top:96px}
+.product__sim .sim{margin-top:0}
+.product__sim #simCanvas{height:260px}
+@media (max-height:900px){.product__sim{position:static}}
+@media (max-width:1000px){
+  .product{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "sim" "feat"}
+  .product__sim{position:static}
+  .product__sim #simCanvas{height:210px}
+}

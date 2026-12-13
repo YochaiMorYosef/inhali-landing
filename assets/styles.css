@@ -363,3 +363,17 @@ div.hero__device{aspect-ratio:771/470;height:auto}
 html[dir="rtl"] div.hero__device{transform:rotate(8deg)}
 .dev--fill{left:0;top:0;transform:scale(var(--s,.3));transform-origin:0 0}
 .dev--fill img{width:771px;height:470px;display:block;max-width:none}
+
+/* layout: product + bullets left, simulator right (stacked on mobile: product, sim, bullets) */
+.product{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"stage sim" "feat sim";gap:28px 48px;align-items:start}
+.product__stage{grid-area:stage}
+.features{grid-area:feat}
+.product__sim{grid-area:sim;position:sticky;top:96px}
+.product__sim .sim{margin-top:0}
+.product__sim #simCanvas{height:260px}
+@media (max-height:900px){.product__sim{position:static}}
+@media (max-width:1000px){
+  .product{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "sim" "feat"}
+  .product__sim{position:static}
+  .product__sim #simCanvas{height:210px}
+}

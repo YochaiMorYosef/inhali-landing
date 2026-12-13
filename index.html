@@ -118,6 +118,34 @@
           <button type="button" class="sw sw--white" data-src="assets/img/lolli2-top-white.webp" aria-label="Pearl white"></button>
           <button type="button" class="sw sw--lavender" data-src="assets/img/lolli2-top-lavender.webp" aria-label="Lavender"></button>
         </div>
+        <div class="sim" id="sim">
+          <div class="sim__head">
+            <h3 data-i18n="sim.title">See the sensor sync, live</h3>
+            <p data-i18n="sim.sub">Watch when the medicine is released relative to the breath. Switch devices, change the breathing, or breathe yourself.</p>
+          </div>
+          <div class="sim__modes" role="group" aria-label="Device">
+            <button type="button" class="is-on" data-mode="lolli" aria-pressed="true" data-i18n="sim.m1">Lollipop</button>
+            <button type="button" data-mode="std" aria-pressed="false" data-i18n="sim.m2">Standard inhaler</button>
+          </div>
+          <canvas id="simCanvas" role="img" aria-label="Live chart of airflow over time with medicine release marked below"></canvas>
+          <div class="sim__legend">
+            <span class="lg lg--air" data-i18n="sim.lAir">Airflow</span>
+            <span class="lg lg--dose" data-i18n="sim.lDose">Released on the breath</span>
+            <span class="lg lg--waste" data-i18n="sim.lWaste">Released off the breath</span>
+          </div>
+          <div class="sim__meters">
+            <div class="meter"><div class="meter__top"><span data-i18n="sim.lungs">Reaching the lungs</span><b id="simLung">0%</b></div><div class="meter__bar"><i id="simLungBar"></i></div></div>
+            <div class="meter meter--lost"><div class="meter__top"><span data-i18n="sim.lost">Lost in mouth, throat &amp; air</span><b id="simLost">0%</b></div><div class="meter__bar"><i id="simLostBar"></i></div></div>
+          </div>
+          <div class="sim__ctrl">
+            <label class="range"><span><span data-i18n="sim.rate">Breathing rate</span> <output id="simRateOut">20</output> <span data-i18n="sim.bpm">/ min</span></span>
+              <input type="range" id="simRate" min="12" max="40" value="20"></label>
+            <label class="check"><input type="checkbox" id="simIrr"><span data-i18n="sim.irr">Irregular, child-like breathing</span></label>
+          </div>
+          <button type="button" class="hold" id="simHold"><span class="hold__dot" aria-hidden="true"></span><span data-i18n="sim.hold">Press &amp; hold to inhale</span></button>
+          <p class="sim__status" id="simStatus" aria-live="polite"></p>
+          <p class="sim__note" data-i18n="sim.note">Illustrative simulation based on company estimates (over 30% lung delivery with Lollipop, under 20% with standard devices). Not clinical data.</p>
+        </div>
       </div>
       <ul class="features">
         <li class="reveal"><span class="ico">✋</span><div><h3 data-i18n="feat.1t">Hands-free ergonomics</h3><p data-i18n="feat.1d">The only hands-free, intra-oral design. No mask, no bottle, no spacer.</p></div></li>
@@ -322,5 +350,6 @@
 
 <script src="assets/i18n.js"></script>
 <script src="assets/main.js"></script>
+<script src="assets/sim.js"></script>
 </body>
 </html>

@@ -377,3 +377,6 @@ html[dir="rtl"] div.hero__device{transform:rotate(8deg)}
   .product__sim{position:static}
   .product__sim #simCanvas{height:210px}
 }
+.nav__logo img{height:52px;width:auto}
+.foot__in img{height:58px;width:auto;filter:none}
+@media (max-width:620px){.nav__logo img{height:44px}}

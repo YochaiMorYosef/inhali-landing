@@ -59,7 +59,12 @@
           <span class="film__label" data-i18n="hero.film">Play the 90-second film</span>
         </button>
       </div>
-      <img class="hero__device" src="assets/img/lolli2-top-mint.webp" alt="" aria-hidden="true">
+      <div class="hero__device" aria-hidden="true">
+        <div class="dev dev--fill" data-fit="hero">
+          <img src="assets/img/lolli2-top-mint.webp" alt="" width="771" height="470">
+          <div class="dev__scr"><canvas class="js-screen" width="600" height="600"></canvas></div>
+        </div>
+      </div>
     </div>
   </div>
   <div class="wrap">
@@ -111,9 +116,9 @@
       <div class="product__stage reveal">
         <div class="stage">
           <span class="stage__ring" aria-hidden="true"></span>
-          <div class="dev" id="dev">
+          <div class="dev" id="dev" data-fit="stage">
             <img id="deviceImg" src="assets/img/lolli2-top-mint.webp" alt="Lollipop inhaler, industrial design render" width="771" height="470">
-            <div class="dev__scr"><canvas id="devScreen" width="600" height="600" aria-hidden="true"></canvas></div>
+            <div class="dev__scr"><canvas id="devScreen" class="js-screen" width="600" height="600" aria-hidden="true"></canvas></div>
           </div>
           <button type="button" class="dev__hit" id="devHit" aria-label="Press and hold to inhale"></button>
         </div>

@@ -1,8 +1,4 @@
 (function () {
-  // Set the live ExitValley campaign URL here once it exists.
-  var EXITVALLEY_URL = "https://www.exitvalley.com/";
-  var ev = document.getElementById("evLink");
-  if (ev) ev.href = EXITVALLEY_URL;
 
   /* ---------- i18n ---------- */
   var HE = window.I18N_HE || {};

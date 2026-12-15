@@ -1,6 +1,6 @@
 # Inhali · Lollipop landing page
 
-Bilingual (English / Hebrew RTL) investor landing page for Inhalimed Ltd. and its Lollipop hands-free inhaler, built to support the Seed round on ExitValley.
+Bilingual (English / Hebrew RTL) landing page for Inhalimed Ltd. and its Lollipop hands-free inhaler.
 
 Static site: plain HTML, CSS and JS. No build step and no dependencies.
 
@@ -11,7 +11,6 @@ python3 -m http.server 8080
 ```
 
 ## Edit
-- **ExitValley campaign link:** `EXITVALLEY_URL` at the top of `assets/main.js`
 - **English copy:** directly in `index.html`
 - **Hebrew copy:** `assets/i18n.js` (same keys as the `data-i18n` attributes)
 - **Language:** toggle in the nav, or link with `?lang=he`

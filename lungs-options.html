@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lollipop · Lung visualisation: 3 options</title>
+<link rel="icon" href="assets/img/inhali-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;color:#0E2A33;background:#FBF6F2;-webkit-font-smoothing:antialiased}
+header{max-width:1500px;margin:0 auto;padding:44px 28px 6px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+header img{height:52px;display:block;margin-bottom:10px}
+header h1{font-size:clamp(28px,4vw,46px);line-height:1.08;letter-spacing:-.02em;font-weight:800}
+header p{color:#3D5660;max-width:54ch;font-size:16px;line-height:1.55}
+.grid{max-width:1500px;margin:0 auto;padding:26px 28px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px}
+.card{background:#fff;border:1px solid #E8E1DC;border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:14px;box-shadow:0 18px 50px -28px rgba(14,42,51,.3)}
+.pill{align-self:flex-start;font-size:13px;font-weight:700;color:#B0284F;background:#FDE8EE;padding:6px 14px;border-radius:999px}
+.card h2{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.card>p{color:#3D5660;font-size:15px;line-height:1.55;min-height:4.6em}
+.seg{display:inline-flex;align-self:flex-start;background:#F4EFEB;border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:none;font:600 14px Poppins,sans-serif;color:#3D5660;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:38px}
+.seg button.on{background:#0E2A33;color:#fff}
+.seg.std button.on{background:#6f6a66}
+.view{position:relative;border-radius:22px;background:radial-gradient(circle at 50% 40%,#16454E 0,#0E2A33 62%,#0A1F26 100%);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+.view canvas{display:block;width:100%;aspect-ratio:1/1}
+.view.duo{display:grid;grid-template-columns:1fr 1fr}
+.view .lab{position:absolute;top:12px;z-index:1;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9FD8D2}
+.view .lab.r{right:14px;color:#C9C2BC}.view .lab.l{left:14px}
+.phase{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.14em;color:#9FD8D2;pointer-events:none}
+.meters{display:grid;gap:8px}
+.meter{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;font-size:14px;font-weight:500}
+.meter b{font-size:22px;font-weight:800;color:#0B7F7E;direction:ltr}
+.meter.g b{color:#8a837e;font-size:18px}
+.meter i{grid-column:1/-1;height:10px;border-radius:999px;background:#EEF3F2;overflow:hidden;display:block}
+.meter i s{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#13B3AA,#0B7F7E);transition:width .3s}
+.meter.g i s{background:#C9C2BC}
+.duo-m{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hold{min-height:52px;border:0;border-radius:999px;font:700 16px Poppins,sans-serif;cursor:pointer;background:#E3F6F4;color:#0B7F7E;touch-action:none;-webkit-user-select:none;user-select:none;transition:background .15s}
+.hold.on{background:#0B7F7E;color:#fff}
+.status{text-align:center;font-size:13px;color:#56707A;min-height:20px}
+.card ul{list-style:none;display:grid;gap:10px;font-size:15px;font-weight:500;background:#FBF6F2;border-radius:16px;padding:16px 18px}
+.card li{display:flex;gap:10px;align-items:center}
+:focus-visible{outline:3px solid #13B3AA;outline-offset:3px}
+@media (max-width:520px){.view .lab{font-size:9.5px;top:9px;letter-spacing:.03em}.view .lab.r{right:9px}.view .lab.l{left:9px}}
+footer{text-align:center;color:#8A9BA1;font-size:13px;padding:0 24px 40px;max-width:900px;margin:0 auto;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <div><img src="assets/img/inhali-logo.png" alt="Inhali"><h1>Lung visualisation: 3 options</h1></div>
+  <p>Each option runs live. Press and hold the lungs (or the button) to inhale, let go to exhale. Pink particles are the medicine: watch how much reaches the lungs with Lollipop versus a standard inhaler.</p>
+</header>
+
+<main class="grid">
+  <article class="card" id="A">
+    <span class="pill">Option A</span>
+    <h2>Filling lungs</h2>
+    <p>The lungs fill with air as you breathe in and empty as you breathe out. Medicine particles travel down the airway and settle inside, so the lungs visibly light up with each dose.</p>
+    <div class="seg" role="group" aria-label="Device"><button type="button" class="on" data-mode="lolli">Lollipop</button><button type="button" data-mode="std">Standard inhaler</button></div>
+    <div class="view" aria-label="Press and hold to inhale"><canvas></canvas><span class="phase"></span></div>
+    <div class="meters">
+      <div class="meter"><span>Reaching the lungs</span><b class="pl">0%</b><i><s class="bl"></s></i></div>
+      <div class="meter g"><span>Lost in mouth, throat &amp; air</span><b class="pt">0%</b><i><s class="bt"></s></i></div>
+    </div>
+    <button type="button" class="hold">Press &amp; hold to inhale</button>
+    <p class="status" aria-live="polite"></p>
+    <ul><li>✓&nbsp; Closest to the reference video</li><li>✓&nbsp; Simple and friendly, works for parents</li></ul>
+  </article>
+
+  <article class="card" id="B">
+    <span class="pill">Option B</span>
+    <h2>Airway map</h2>
+    <p>A glowing bronchial tree inside breathing lungs. The medicine follows the branches deep into the small airways and lights up their tips: the "deep lung delivery" story, told visually.</p>
+    <div class="seg" role="group" aria-label="Device"><button type="button" class="on" data-mode="lolli">Lollipop</button><button type="button" data-mode="std">Standard inhaler</button></div>
+    <div class="view" aria-label="Press and hold to inhale"><canvas></canvas><span class="phase"></span></div>
+    <div class="meters">
+      <div class="meter"><span>Reaching the lungs</span><b class="pl">0%</b><i><s class="bl"></s></i></div>
+      <div class="meter g"><span>Lost in mouth, throat &amp; air</span><b class="pt">0%</b><i><s class="bt"></s></i></div>
+    </div>
+    <button type="button" class="hold">Press &amp; hold to inhale</button>
+    <p class="status" aria-live="polite"></p>
+    <ul><li>✓&nbsp; Most scientific look, for doctors and investors</li><li>✓&nbsp; Shows where the dose actually goes</li></ul>
+  </article>
+
+  <article class="card" id="C">
+    <span class="pill">Option C</span>
+    <h2>Side by side</h2>
+    <p>Two pairs of lungs breathe together: Lollipop on the left, a standard inhaler on the right. Same breath, very different result. The comparison needs no explanation.</p>
+    <div class="view duo" aria-label="Press and hold to inhale"><canvas></canvas><canvas></canvas><span class="lab l">Lollipop</span><span class="lab r">Standard inhaler</span><span class="phase"></span></div>
+    <div class="duo-m">
+      <div class="meter"><span>Lollipop</span><b class="pl">0%</b><i><s class="bl"></s></i></div>
+      <div class="meter g"><span>Standard</span><b class="pt">0%</b><i><s class="bt"></s></i></div>
+    </div>
+    <button type="button" class="hold">Press &amp; hold to inhale</button>
+    <p class="status" aria-live="polite"></p>
+    <ul><li>✓&nbsp; Strongest pitch message in one glance</li><li>✓&nbsp; Works great as a looping GIF or video too</li></ul>
+  </article>
+</main>
+<footer>Concept mockups for review. Illustrative simulation based on company estimates (over 30% lung delivery with Lollipop, under 20% with standard devices). Not clinical data.</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var PINK = "#FF5E8A", TEAL = "#43E6D6";
+
+  /* ---------- geometry (300 x 300 units) ---------- */
+  var L = [[136,92],[120,70,100,62,88,80],[66,112,52,170,54,222],[56,252,82,268,112,262],[130,258,140,248,141,232],[141,160],[141,130,140,108,136,92]];
+  function pathStr(m) {
+    var f = function (x) { return m ? 300 - x : x; }, s = "M" + f(L[0][0]) + " " + L[0][1];
+    for (var i = 1; i < L.length; i++) { var p = L[i];
+      s += p.length === 2 ? " L" + f(p[0]) + " " + p[1] : " C" + f(p[0]) + " " + p[1] + " " + f(p[2]) + " " + p[3] + " " + f(p[4]) + " " + p[5]; }
+    return s + " Z";
+  }
+  var LUNG_L = new Path2D(pathStr(false)), LUNG_R = new Path2D(pathStr(true));
+  var LUNGS = new Path2D(); LUNGS.addPath(LUNG_L); LUNGS.addPath(LUNG_R);
+  var probe = document.createElement("canvas").getContext("2d");
+  function inside(x, y) { return probe.isPointInPath(LUNGS, x, y); }
+  function inL(x, y) { return probe.isPointInPath(LUNG_L, x, y); }
+  var TOP = 62, BOT = 268;
+
+  // random target points inside each lung
+  function randIn(left) {
+    for (var k = 0; k < 60; k++) { var x = left ? 56 + Math.random() * 86 : 158 + Math.random() * 86, y = 80 + Math.random() * 185;
+      if (left ? inL(x, y) : probe.isPointInPath(LUNG_R, x, y)) return [x, y]; }
+    return left ? [100, 200] : [200, 200];
+  }
+
+  // bronchial tree for option B
+  var TREE = [], LEAVES = [];
+  (function build() {
+    function br(x, y, a, len, d, path) {
+      var ex = x + Math.cos(a) * len, ey = y + Math.sin(a) * len, tries = 0;
+      while (d > 0 && !inside(ex, ey) && tries++ < 4) { len *= 0.7; ex = x + Math.cos(a) * len; ey = y + Math.sin(a) * len; }
+      if (d > 0 && !inside(ex, ey)) { LEAVES.push(path); return; }
+      TREE.push([x, y, ex, ey, d]);
+      var p2 = path.concat([[ex, ey]]);
+      if (d >= 4) { LEAVES.push(p2); return; }
+      var sp = 0.48 - d * 0.05;
+      br(ex, ey, a - sp, len * 0.74, d + 1, p2);
+      br(ex, ey, a + sp, len * 0.74, d + 1, p2);
+    }
+    TREE.push([150, 18, 150, 118, -1]);
+    br(150, 118, Math.PI / 2 + 0.62, 40, 0, [[150, 8], [150, 118]]);
+    br(150, 118, Math.PI / 2 - 0.62, 40, 0, [[150, 8], [150, 118]]);
+  })();
+
+  /* ---------- breathing ---------- */
+  function Breath() {
+    this.t = 0; this.ph = 0.75; this.flow = 0; this.V = 0.05; this.manual = false; this.holding = false; this.last = -99;
+  }
+  Breath.prototype.step = function (dt) {
+    this.t += dt;
+    if (!this.manual) { this.ph = (this.ph + dt / 3.6) % 1; this.flow = Math.sin(2 * Math.PI * this.ph); }
+    else {
+      this.flow += ((this.holding ? 1 : -0.85) - this.flow) * Math.min(1, dt / 0.25);
+      if (!this.holding && this.t - this.last > 4.5 && this.V < 0.12) { this.manual = false; this.ph = 0.97; }
+    }
+    this.V = Math.max(0.04, Math.min(1, this.V + this.flow * dt * 0.87));
+  };
+
+  /* ---------- particle simulation ---------- */
+  function Sim(canvas, breath, style, mode) {
+    this.cv = canvas; this.x = canvas.getContext("2d"); this.b = breath; this.style = style; this.mode = mode;
+    this.parts = []; this.dep = []; this.throat = []; this.em = 0; this.del = 0; this.prevIn = false; this.relLeft = 0; this.stdNext = 1; this.stdLeft = 0;
+  }
+  Sim.prototype.reset = function () { this.parts = []; this.dep = []; this.throat = []; this.em = 0; this.del = 0; this.stdNext = this.b.t + 0.8; };
+  Sim.prototype.spawn = function (inh) {
+    var depth = Math.max(0, Math.min(1, this.b.flow));
+    var eff = inh ? (this.mode === "lolli" ? 0.33 + 0.07 * depth : 0.19 + 0.06 * depth) : 0.02;
+    var r = Math.random(), fate = r < eff ? "lung" : (inh ? (Math.random() < 0.8 ? "throat" : "out") : (Math.random() < 0.35 ? "throat" : "out"));
+    var way;
+    if (this.style === "tree") { way = LEAVES[(Math.random() * LEAVES.length) | 0].slice(); }
+    else { var left = Math.random() < 0.5; way = [[150, 8], [150, 118], [left ? 126 : 174, 150], randIn(left)]; }
+    var p = { x: 150 + (Math.random() - 0.5) * 6, y: 4, i: 1, way: way, fate: fate, stop: 20 + Math.random() * 70, side: Math.random() < 0.5 ? -1 : 1, vx: (Math.random() - 0.5) * 30 };
+    this.parts.push(p);
+  };
+  Sim.prototype.step = function (dt) {
+    var b = this.b, inh = b.flow > 0.12, rate = 0;
+    if (this.mode === "lolli") {
+      if (inh && !this.prevIn) this.relLeft = 1.1;
+      if (inh && this.relLeft > 0) { this.relLeft -= dt; rate = 42; }
+      if (!inh) this.relLeft = 0;
+    } else {
+      if (b.t >= this.stdNext) { this.stdLeft = 0.35; this.stdNext = b.t + 3.6 * (0.7 + Math.random() * 1.3); }
+      if (this.stdLeft > 0) { this.stdLeft -= dt; rate = 110; }
+    }
+    this.prevIn = inh; this.releasing = rate > 0;
+    if (rate && !reduce) { var n = rate * dt; while (n > 0) { if (Math.random() < n) this.spawn(inh); n -= 1; } }
+
+    var sp = 150 * Math.max(0.25, Math.abs(b.flow));
+    for (var i = this.parts.length - 1; i >= 0; i--) {
+      var p = this.parts[i];
+      if (p.fate === "out") {
+        // carried back out of the mouth with the air
+        p.y -= sp * dt * 0.9; p.x += p.vx * dt;
+        if (p.y < -12) { this.parts.splice(i, 1); this.resolve(false); }
+        continue;
+      }
+      if (p.fate === "throat" && p.y >= p.stop) {
+        this.throat.push({ x: 150 + p.side * (5 + Math.random() * 3), y: p.y, life: 1 }); this.parts.splice(i, 1); this.resolve(false); continue;
+      }
+      if (b.flow <= 0.05 && p.i > 2) { // drifting inside the lung during exhale: slow settle
+        var w0 = p.way[p.way.length - 1]; p.x += (w0[0] - p.x) * dt * 0.8; p.y += (w0[1] - p.y) * dt * 0.8;
+        if (Math.hypot(w0[0] - p.x, w0[1] - p.y) < 3) this.settle(p, i);
+        continue;
+      }
+      if (b.flow <= 0.05) continue;
+      var w = p.way[p.i], dx = w[0] - p.x, dy = w[1] - p.y, d = Math.hypot(dx, dy), mv = sp * dt;
+      if (d <= mv) { p.x = w[0]; p.y = w[1]; p.i++; if (p.i >= p.way.length) this.settle(p, i); }
+      else { p.x += dx / d * mv; p.y += dy / d * mv; }
+    }
+    for (i = this.dep.length - 1; i >= 0; i--) { this.dep[i].life -= dt / 18; if (this.dep[i].life <= 0) this.dep.splice(i, 1); }
+    for (i = this.throat.length - 1; i >= 0; i--) { this.throat[i].life -= dt / 9; if (this.throat[i].life <= 0) this.throat.splice(i, 1); }
+    if (this.dep.length > 420) this.dep.splice(0, this.dep.length - 420);
+    if (this.throat.length > 200) this.throat.splice(0, this.throat.length - 200);
+  };
+  Sim.prototype.settle = function (p, i) {
+    if (p.fate === "lung") this.dep.push({ x: p.x + (Math.random() - .5) * 6, y: p.y + (Math.random() - .5) * 6, life: 1 });
+    else this.throat.push({ x: p.x, y: p.y, life: 1 });
+    this.parts.splice(i, 1); this.resolve(p.fate === "lung");
+  };
+  Sim.prototype.resolve = function (ok) { var k = 0.985; this.em = this.em * k + 1; this.del = this.del * k + (ok ? 1 : 0); };
+  Sim.prototype.pct = function () { return this.em > 0.5 ? this.del / this.em * 100 : 0; };
+
+  /* ---------- drawing ---------- */
+  Sim.prototype.draw = function () {
+    var c = this.cv, x = this.x, dpr = Math.min(2, window.devicePixelRatio || 1), W = c.clientWidth;
+    if (c.width !== Math.round(W * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(W * dpr); }
+    var s = c.width / 300, b = this.b;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height);
+    if (this.duo) x.setTransform(s * 0.86, 0, 0, s * 0.86, s * 21, s * 34); else x.setTransform(s, 0, 0, s, 0, 0);
+    if (this.style === "tree") this.drawTree(x, b); else this.drawFill(x, b);
+
+    // airway (trachea) for fill style
+    // throat deposits
+    for (var i = 0; i < this.throat.length; i++) { var t = this.throat[i]; x.globalAlpha = t.life * 0.7; x.fillStyle = "#C9A3AE"; x.beginPath(); x.arc(t.x, t.y, 1.8, 0, 6.283); x.fill(); }
+    // deposits in lungs
+    x.shadowColor = PINK; x.shadowBlur = 8;
+    for (i = 0; i < this.dep.length; i++) { var d = this.dep[i]; x.globalAlpha = Math.min(1, d.life * 1.4) * 0.9; x.fillStyle = PINK; x.beginPath(); x.arc(d.x, d.y, 2.7, 0, 6.283); x.fill(); }
+    // flying particles
+    for (i = 0; i < this.parts.length; i++) { var p = this.parts[i]; x.globalAlpha = p.fate === "out" ? 0.55 : 1; x.fillStyle = PINK; x.beginPath(); x.arc(p.x, p.y, 2.2, 0, 6.283); x.fill(); }
+    x.globalAlpha = 1; x.shadowBlur = 0;
+  };
+  Sim.prototype.drawFill = function (x, b) {
+    // lung tissue
+    x.fillStyle = "rgba(67,230,214,.07)"; x.fill(LUNGS);
+    // air level
+    var lvl = BOT - (0.12 + b.V * 0.88) * (BOT - TOP + 6), t = b.t;
+    x.save(); x.clip(LUNGS);
+    var g = x.createLinearGradient(0, lvl, 0, BOT); g.addColorStop(0, "rgba(120,240,228,.85)"); g.addColorStop(1, "rgba(19,179,170,.7)");
+    x.fillStyle = g; x.beginPath(); x.moveTo(40, BOT + 10);
+    for (var xx = 40; xx <= 260; xx += 6) x.lineTo(xx, lvl + Math.sin(xx / 14 + t * 3) * 2.2);
+    x.lineTo(260, BOT + 10); x.closePath(); x.fill();
+    x.restore();
+    // outline
+    x.lineWidth = 2.2; x.strokeStyle = "rgba(127,231,220,.95)"; x.shadowColor = TEAL; x.shadowBlur = 10; x.stroke(LUNGS); x.shadowBlur = 0;
+    // airway
+    x.lineCap = "round"; x.strokeStyle = "rgba(200,245,240,.9)"; x.lineWidth = 9;
+    x.beginPath(); x.moveTo(150, 12); x.lineTo(150, 118); x.moveTo(150, 116); x.quadraticCurveTo(140, 128, 124, 152); x.moveTo(150, 116); x.quadraticCurveTo(160, 128, 176, 152); x.stroke();
+    x.strokeStyle = "#0E2A33"; x.lineWidth = 4.5; x.stroke();
+  };
+  Sim.prototype.drawTree = function (x, b) {
+    var k = 1 + 0.07 * b.V;
+    x.save(); x.translate(150, 165); x.scale(k, k); x.translate(-150, -165);
+    var g = x.createRadialGradient(150, 170, 10, 150, 170, 150);
+    g.addColorStop(0, "rgba(67,230,214," + (0.12 + b.V * 0.3).toFixed(3) + ")"); g.addColorStop(1, "rgba(67,230,214,.04)");
+    x.fillStyle = g; x.fill(LUNGS);
+    x.lineWidth = 1.6; x.strokeStyle = "rgba(127,231,220,.55)"; x.stroke(LUNGS);
+    x.lineCap = "round";
+    for (var i = 0; i < TREE.length; i++) { var s = TREE[i], w = s[4] < 0 ? 8 : Math.max(1.2, 6 - s[4] * 1.2);
+      x.strokeStyle = "rgba(160,240,232," + (0.5 + b.V * 0.4).toFixed(2) + ")"; x.lineWidth = w;
+      x.beginPath(); x.moveTo(s[0], s[1]); x.lineTo(s[2], s[3]); x.stroke(); }
+    x.restore();
+  };
+
+  /* ---------- cards ---------- */
+  var cards = [];
+  function setup(id, style, duo) {
+    var el = document.getElementById(id), br = new Breath(), cvs = el.querySelectorAll("canvas");
+    var sims = duo ? [new Sim(cvs[0], br, style, "lolli"), new Sim(cvs[1], br, style, "std")] : [new Sim(cvs[0], br, style, "lolli")];
+    if (duo) sims.forEach(function (q) { q.duo = true; });
+    var view = el.querySelector(".view"), hold = el.querySelector(".hold"), st = el.querySelector(".status"), ph = el.querySelector(".phase");
+    var seg = el.querySelector(".seg");
+    if (seg) seg.querySelectorAll("button").forEach(function (bt) {
+      bt.addEventListener("click", function () {
+        seg.querySelectorAll("button").forEach(function (o) { o.classList.toggle("on", o === bt); });
+        seg.classList.toggle("std", bt.dataset.mode === "std");
+        sims[0].mode = bt.dataset.mode; sims[0].reset();
+      });
+    });
+    function down(e) { if (e && e.preventDefault) e.preventDefault(); br.manual = true; br.holding = true; br.last = br.t; hold.classList.add("on"); }
+    function up() { if (!br.holding) return; br.holding = false; br.last = br.t; hold.classList.remove("on"); }
+    [view, hold].forEach(function (t) {
+      t.addEventListener("pointerdown", function (e) { if (t.setPointerCapture) t.setPointerCapture(e.pointerId); down(e); });
+      ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (ev) { t.addEventListener(ev, up); });
+      t.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    });
+    hold.addEventListener("keydown", function (e) { if ((e.key === " " || e.key === "Enter") && !e.repeat) down(e); });
+    hold.addEventListener("keyup", function (e) { if (e.key === " " || e.key === "Enter") up(); });
+    var shown = [0, 0];
+    cards.push({
+      step: function (dt) { br.step(dt); sims.forEach(function (s) { s.step(dt); }); },
+      draw: function (dt) {
+        sims.forEach(function (s) { s.draw(); });
+        ph.textContent = br.flow > 0.12 ? "INHALE" : (br.flow < -0.12 ? "EXHALE" : "");
+        st.textContent = br.holding ? "Inhaling: medicine is drawn in with the breath" : (br.manual ? "Exhaling" : "Auto demo. Press and hold the lungs to breathe yourself.");
+        var a = sims[0].pct(), bb = duo ? sims[1].pct() : 100 - a, k = Math.min(1, dt * 3);
+        if (sims[0].em < 0.5) bb = 0;
+        shown[0] += (a - shown[0]) * k; shown[1] += (bb - shown[1]) * k;
+        el.querySelector(".pl").textContent = Math.round(shown[0]) + "%"; el.querySelector(".bl").style.width = shown[0] + "%";
+        el.querySelector(".pt").textContent = Math.round(shown[1]) + "%"; el.querySelector(".bt").style.width = shown[1] + "%";
+      }
+    });
+    // warm up so the view is never empty
+    for (var i = 0; i < 60 * 12; i++) cards[cards.length - 1].step(1 / 60);
+  }
+  setup("A", "fill", false);
+  setup("B", "tree", false);
+  setup("C", "fill", true);
+
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    cards.forEach(function (c) { c.step(dt); c.draw(dt); });
+    requestAnimationFrame(frame);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {});
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

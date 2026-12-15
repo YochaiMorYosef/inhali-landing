@@ -23,7 +23,7 @@
 
   /* ---- state ---- */
   var mode = "lolli";          // "lolli" | "std"
-  var t = 0, flow = 0, phase = 0, period = 3;
+  var t = 0, flow = 0, phase = 0, period = 3, vol = 0;
   var manual = false, holding = false, lastTouch = -99;
   var hist = [];               // {t, f, e, good}
   var WIN = 8;                 // seconds shown
@@ -54,6 +54,10 @@
       flow += (target - flow) * Math.min(1, dt / 0.22);
       if (!holding && t - lastTouch > 5) { manual = false; phase = 0.5; period = base; status(); }
     }
+
+    // lung volume for the lungs view
+    if (!manual) { var vt = (1 - Math.cos(2 * Math.PI * phase)) / 2 * (elIrr.checked ? 0.75 + 0.25 * Math.sin(t * 0.9) : 1); vol += (vt - vol) * Math.min(1, dt * 8); }
+    else vol = Math.max(0, Math.min(1, vol + flow * dt * 0.75));
 
     var inhaling = flow > THR;
     var e = 0, good = false;
@@ -194,6 +198,58 @@
 
   function status() { elStatus.textContent = manual ? T("manual") : T("auto"); }
 
+
+  /* ---- glass lungs that fill and empty with the breath ---- */
+  var lcv = document.getElementById("simLungs"), lx = lcv ? lcv.getContext("2d") : null;
+  var LP = [[136,92],[120,70,100,62,88,80],[66,112,52,170,54,222],[56,252,82,268,112,262],[130,258,140,248,141,232],[141,160],[141,130,140,108,136,92]];
+  function lpath(m) { var f = function (v) { return m ? 300 - v : v; }, str = "M" + f(LP[0][0]) + " " + LP[0][1];
+    for (var i = 1; i < LP.length; i++) { var q = LP[i]; str += q.length === 2 ? " L" + f(q[0]) + " " + q[1] : " C" + f(q[0]) + " " + q[1] + " " + f(q[2]) + " " + q[3] + " " + f(q[4]) + " " + q[5]; }
+    return str + " Z"; }
+  var LUNGS = new Path2D(); LUNGS.addPath(new Path2D(lpath(false))); LUNGS.addPath(new Path2D(lpath(true)));
+  var TREE = [];
+  (function () { var pr = document.createElement("canvas").getContext("2d"), seed = 11;
+    function r() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    function inL(x, y) { return pr.isPointInPath(LUNGS, x, y); }
+    function br(x, y, a, len, d) { var ex = x + Math.cos(a) * len, ey = y + Math.sin(a) * len, k = 0;
+      while (!inL(ex, ey) && k++ < 5) { len *= 0.72; ex = x + Math.cos(a) * len; ey = y + Math.sin(a) * len; }
+      if (!inL(ex, ey)) return; TREE.push([x, y, ex, ey, d]); if (d >= 5) return;
+      var sp = 0.42 + r() * 0.16 - d * 0.03;
+      br(ex, ey, a - sp + (r() - .5) * .12, len * (0.7 + r() * 0.1), d + 1); br(ex, ey, a + sp + (r() - .5) * .12, len * (0.7 + r() * 0.1), d + 1); }
+    br(150, 118, Math.PI / 2 + 0.6, 38, 0); br(150, 118, Math.PI / 2 - 0.6, 38, 0); })();
+  var medMix = 1;
+  function drawLungs() {
+    if (!lx) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1), px = Math.round(lcv.clientWidth * dpr);
+    if (!px) return;
+    if (lcv.width !== px || lcv.height !== px) { lcv.width = px; lcv.height = px; }
+    var s = px / 300, x = lx, V = vol, TOP = 62, BOT = 268;
+    medMix += ((mode === "lolli" ? 1 : 0) - medMix) * 0.08;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, px, px);
+    x.setTransform(s * 0.9, 0, 0, s * 0.9, s * 15, s * 12);
+    x.save(); x.translate(150, 165); x.scale(1 + 0.05 * V, 1 + 0.07 * V); x.translate(-150, -165);
+    var g = x.createRadialGradient(150, 160, 20, 150, 170, 150); g.addColorStop(0, "rgba(90,210,235,.13)"); g.addColorStop(1, "rgba(60,170,210,.04)");
+    x.fillStyle = g; x.fill(LUNGS);
+    function mix(a, b) { return [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * medMix); }).join(","); }
+    var c1 = mix([175, 205, 215], [120, 245, 232]), c2 = mix([95, 125, 140], [20, 175, 170]);
+    var lvl = BOT + 4 - V * (BOT - TOP + 12);
+    x.save(); x.clip(LUNGS);
+    var lg = x.createLinearGradient(0, lvl, 0, BOT); lg.addColorStop(0, "rgba(" + c1 + ",.62)"); lg.addColorStop(1, "rgba(" + c2 + ",.62)");
+    x.fillStyle = lg; x.beginPath(); x.moveTo(30, BOT + 20);
+    for (var xx = 30; xx <= 270; xx += 4) x.lineTo(xx, lvl + Math.sin(xx / 13 + t * 2.4) * 1.8 + Math.sin(xx / 7 - t * 1.7) * 0.8);
+    x.lineTo(270, BOT + 20); x.closePath(); x.fill();
+    x.beginPath(); for (xx = 30; xx <= 270; xx += 4) { var yy = lvl + Math.sin(xx / 13 + t * 2.4) * 1.8 + Math.sin(xx / 7 - t * 1.7) * 0.8; if (xx === 30) x.moveTo(xx, yy); else x.lineTo(xx, yy); }
+    x.strokeStyle = "rgba(255,255,255," + (0.55 * Math.min(1, V * 4)).toFixed(2) + ")"; x.lineWidth = 1.6; x.stroke();
+    x.filter = "blur(5px)"; x.strokeStyle = "rgba(120,235,255,.55)"; x.lineWidth = 9; x.stroke(LUNGS); x.filter = "none";
+    var h = x.createLinearGradient(60, 70, 140, 200); h.addColorStop(0, "rgba(255,255,255,.16)"); h.addColorStop(.35, "rgba(255,255,255,0)"); x.fillStyle = h; x.fillRect(0, 0, 300, 300);
+    x.restore();
+    x.strokeStyle = "rgba(180,245,255,.8)"; x.lineWidth = 1.1; x.stroke(LUNGS);
+    x.globalCompositeOperation = "lighter"; x.lineCap = "round";
+    for (var i = 0; i < TREE.length; i++) { var sg = TREE[i]; x.strokeStyle = "rgba(200,248,255," + (0.6 - sg[4] * 0.07).toFixed(2) + ")"; x.lineWidth = Math.max(0.6, 3.2 - sg[4] * 0.5); x.beginPath(); x.moveTo(sg[0], sg[1]); x.lineTo(sg[2], sg[3]); x.stroke(); }
+    x.strokeStyle = "rgba(220,250,255,.8)"; x.lineWidth = 3.4; x.beginPath(); x.moveTo(150, 8); x.lineTo(150, 118); x.stroke();
+    x.globalCompositeOperation = "source-over";
+    x.restore();
+  }
+
   /* ---- loop ---- */
   var running = false, last = 0, visible = false;
   function frame(now) {
@@ -204,7 +260,7 @@
       var q = parts[i]; q.x += q.vx * dt; q.y += q.vy * dt; q.vy *= 0.99; q.life -= dt * 0.9;
       if (q.life <= 0 || q.y < 0) parts.splice(i, 1);
     }
-    draw(); gauges(dt);
+    draw(); drawLungs(); gauges(dt);
     requestAnimationFrame(frame);
   }
   function start() { if (running) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
@@ -226,7 +282,7 @@
       resetStats(); hist = []; parts = []; stdNext = t + 0.8;
       for (var j = 0; j < WIN * 60; j++) step(1 / 60);
       shownLung = emitted ? delivered / emitted * 100 : 0; shownLost = 100 - shownLung;
-      draw(); gauges(1);
+      draw(); drawLungs(); gauges(1);
     });
   });
   elRate.addEventListener("input", function () { elRateOut.textContent = elRate.value; if (!elIrr.checked) period = 60 / rate(); });

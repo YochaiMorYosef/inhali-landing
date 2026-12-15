@@ -382,3 +382,10 @@ html[dir="rtl"] div.hero__device{transform:rotate(8deg)}
 @media (max-width:620px){.nav__logo img{height:44px}}
 .invest__cols--2{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:1000px){.invest__cols--2{grid-template-columns:1fr}}
+
+/* lungs view inside the simulator */
+.sim__row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;align-items:center}
+.sim__lungs{border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#123A47 0,#0A222B 65%,#061419 100%);aspect-ratio:1/1}
+.sim__lungs canvas{display:block;width:100%;height:100%}
+.sim__lungcap{font-size:.8rem;color:var(--muted);line-height:1.45;margin-top:2px}
+@media (max-width:420px){.sim__row{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px}}

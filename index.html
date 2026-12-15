@@ -152,9 +152,13 @@
             <span class="lg lg--dose" data-i18n="sim.lDose">Released on the breath</span>
             <span class="lg lg--waste" data-i18n="sim.lWaste">Released off the breath</span>
           </div>
-          <div class="sim__meters">
-            <div class="meter"><div class="meter__top"><span data-i18n="sim.lungs">Reaching the lungs</span><b id="simLung">0%</b></div><div class="meter__bar"><i id="simLungBar"></i></div></div>
-            <div class="meter meter--lost"><div class="meter__top"><span data-i18n="sim.lost">Lost in mouth, throat &amp; air</span><b id="simLost">0%</b></div><div class="meter__bar"><i id="simLostBar"></i></div></div>
+          <div class="sim__row">
+            <div class="sim__lungs"><canvas id="simLungs" aria-hidden="true"></canvas></div>
+            <div class="sim__meters">
+              <div class="meter"><div class="meter__top"><span data-i18n="sim.lungs">Reaching the lungs</span><b id="simLung">0%</b></div><div class="meter__bar"><i id="simLungBar"></i></div></div>
+              <div class="meter meter--lost"><div class="meter__top"><span data-i18n="sim.lost">Lost in mouth, throat &amp; air</span><b id="simLost">0%</b></div><div class="meter__bar"><i id="simLostBar"></i></div></div>
+              <p class="sim__lungcap" data-i18n="sim.lungcap">The lungs fill with each breath. With Lollipop they fill with medicine; with a standard inhaler, mostly with plain air.</p>
+            </div>
           </div>
           <div class="sim__ctrl">
             <label class="range"><span><span data-i18n="sim.rate">Breathing rate</span> <output id="simRateOut">20</output> <span data-i18n="sim.bpm">/ min</span></span>

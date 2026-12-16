@@ -389,3 +389,75 @@ html[dir="rtl"] div.hero__device{transform:rotate(8deg)}
 .sim__lungs canvas{display:block;width:100%;height:100%}
 .sim__lungcap{font-size:.8rem;color:var(--muted);line-height:1.45;margin-top:2px}
 @media (max-width:420px){.sim__row{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px}}
+
+/* ===================== development: new structure ===================== */
+/* problem: captions below the photos, numbered pains */
+.problem__pics--cap figure{display:flex;flex-direction:column;background:#fff}
+.problem__pics--cap figcaption{position:static;inset:auto;border-radius:0;padding:12px 14px}
+.problem__pics--cap img{aspect-ratio:4/4.4;filter:none}
+.pains--num i{background:var(--coral);color:#fff;font-size:.9rem}
+.problem__sum{margin-top:36px;font-size:1.12rem;color:var(--ink);max-width:62ch;font-weight:500;border-inline-start:4px solid var(--coral);padding-inline-start:18px}
+
+/* numbered capabilities */
+.features--num li{align-items:flex-start}
+.features--num .num{flex:none;font-size:1.9rem;font-weight:800;line-height:1;color:var(--teal);min-width:2.2ch;font-variant-numeric:tabular-nums}
+
+/* what's new comparison */
+.cmp{display:grid;gap:10px;max-width:980px}
+.cmp__head,.cmp__row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp__head span{font-weight:700;font-size:.95rem;padding:4px 18px;color:var(--muted)}
+.cmp__head span:last-child{color:var(--teal-d)}
+.cmp__row span{padding:16px 18px;border-radius:var(--r-sm);font-size:.98rem;display:flex;gap:10px;align-items:center}
+.cmp__old{background:#fff;color:var(--ink-2);box-shadow:0 1px 0 var(--line)}
+.cmp__old::before{content:"✕";color:var(--coral);font-weight:700;flex:none}
+.cmp__new{background:var(--teal-l);color:var(--ink);font-weight:600}
+.cmp__new::before{content:"✓";color:var(--teal-d);font-weight:800;flex:none}
+
+/* in practice band */
+.practice{background:var(--ink);color:#fff;padding:90px 0}
+.practice__big{font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.35;font-weight:600;max-width:30ch;margin-top:18px;letter-spacing:-.01em}
+.practice__big em{color:var(--teal)}
+
+/* platform / vision */
+.plat__in{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.plat__copy h2{margin:18px 0 16px}
+.plat__lead{font-size:1.2rem;font-weight:500;color:var(--ink);margin-bottom:14px}
+.plat__copy p{color:var(--ink-2);margin-top:10px}
+.plat__media{background:radial-gradient(circle at 50% 45%,#fff 0,var(--teal-l) 70%);border-radius:28px;padding:40px 28px 28px;display:flex;flex-direction:column;gap:22px;align-items:center}
+.plat__media img{width:100%;max-width:420px;filter:drop-shadow(0 24px 26px rgba(14,42,51,.22))}
+.plat__chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.plat__chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4em .95em;font-size:.86rem;font-weight:600;color:var(--teal-d)}
+
+/* who it's for */
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.who__card{background:var(--cream);border-radius:var(--r);padding:26px}
+.who__ico{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#fff;color:var(--teal-d);margin-bottom:16px}
+.who__ico svg{width:26px;height:26px}
+.who__card p{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+
+/* market: competition text */
+.compete{margin-top:40px;background:#fff;border-radius:var(--r);padding:28px 30px;box-shadow:0 1px 0 var(--line);max-width:900px}
+.compete h3{font-size:1.25rem;margin-bottom:10px}
+.compete p{color:var(--ink-2)}
+
+/* business: text only */
+.biz--text{grid-template-columns:1fr;max-width:820px}
+.biz__p2{margin-top:12px}
+
+/* roadmap with 4 milestones */
+.road--4{grid-template-columns:repeat(4,1fr)}
+.road--4::before{background:linear-gradient(90deg,var(--teal) 0 38%,var(--line) 38%)}
+html[dir="rtl"] .road--4::before{background:linear-gradient(-90deg,var(--teal) 0 38%,var(--line) 38%)}
+
+@media (max-width:1000px){
+  .plat__in{grid-template-columns:1fr}
+  .who{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .road--4{grid-template-columns:1fr}
+  .road--4::before{background:linear-gradient(180deg,var(--teal) 0 38%,var(--line) 38%)}
+}
+@media (max-width:620px){
+  .who{grid-template-columns:1fr}
+  .cmp__head{display:none}
+  .cmp__row{grid-template-columns:1fr;gap:4px;margin-bottom:8px}
+  .practice{padding:64px 0}
+}

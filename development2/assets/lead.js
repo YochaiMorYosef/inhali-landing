@@ -116,3 +116,77 @@
     new IntersectionObserver(function (es) { contactVis = es[0].isIntersecting; upd(); }, { threshold: 0.05 }).observe(contact);
   }
 })();
+
+/* Custom dropdown for "I'm interested in" (the native list can't be styled). The real <select> stays as the form value. */
+(function () {
+  document.querySelectorAll("select.js-dd").forEach(function (sel) {
+    var wrap = document.createElement("div"); wrap.className = "dd";
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "dd__btn"; btn.id = sel.id + "Btn";
+    btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false");
+    var lbl = document.querySelector('label[for="' + sel.id + '"]');
+    if (lbl) { lbl.id = lbl.id || sel.id + "Lbl"; lbl.setAttribute("for", btn.id); btn.setAttribute("aria-labelledby", lbl.id + " " + btn.id); }
+    var val = document.createElement("span"); val.className = "dd__val"; btn.appendChild(val);
+    var chev = document.createElement("span"); chev.className = "dd__chev"; chev.setAttribute("aria-hidden", "true"); btn.appendChild(chev);
+    var list = document.createElement("ul"); list.className = "dd__list"; list.setAttribute("role", "listbox"); list.tabIndex = -1; list.id = sel.id + "List";
+    btn.setAttribute("aria-controls", list.id);
+    var items = [];
+    Array.prototype.forEach.call(sel.options, function (o, i) {
+      if (!o.value) return; // placeholder is shown on the button only
+      var li = document.createElement("li");
+      li.setAttribute("role", "option"); li.id = sel.id + "Opt" + i; li.dataset.value = o.value;
+      if (o.dataset.i18n) li.dataset.i18n = o.dataset.i18n;
+      li.textContent = o.textContent;
+      list.appendChild(li); items.push(li);
+    });
+    sel.hidden = true; sel.tabIndex = -1; sel.setAttribute("aria-hidden", "true");
+    sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(btn); wrap.appendChild(list); wrap.appendChild(sel);
+
+    var active = -1;
+    function render() {
+      var o = sel.options[sel.selectedIndex];
+      val.textContent = o ? o.textContent : "";
+      btn.classList.toggle("is-empty", !sel.value);
+      items.forEach(function (li) { li.setAttribute("aria-selected", li.dataset.value === sel.value ? "true" : "false"); });
+    }
+    function setActive(i) {
+      active = Math.max(0, Math.min(items.length - 1, i));
+      items.forEach(function (li, k) { li.classList.toggle("is-active", k === active); });
+      list.setAttribute("aria-activedescendant", items[active].id);
+      items[active].scrollIntoView({ block: "nearest" });
+    }
+    function open() {
+      wrap.classList.add("is-open"); btn.setAttribute("aria-expanded", "true");
+      var cur = items.findIndex(function (li) { return li.dataset.value === sel.value; });
+      setActive(cur < 0 ? 0 : cur); list.focus();
+    }
+    function close(focusBtn) {
+      wrap.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false");
+      list.removeAttribute("aria-activedescendant"); if (focusBtn) btn.focus();
+    }
+    function choose(i) { sel.value = items[i].dataset.value; sel.dispatchEvent(new Event("change", { bubbles: true })); render(); close(true); }
+
+    btn.addEventListener("click", function () { wrap.classList.contains("is-open") ? close(true) : open(); });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(); }
+    });
+    list.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === "Home") { e.preventDefault(); setActive(0); }
+      else if (e.key === "End") { e.preventDefault(); setActive(items.length - 1); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(active); }
+      else if (e.key === "Escape" || e.key === "Tab") { close(e.key === "Escape"); }
+    });
+    items.forEach(function (li, i) {
+      li.addEventListener("click", function () { choose(i); });
+      li.addEventListener("mousemove", function () { if (active !== i) setActive(i); });
+    });
+    document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) close(false); });
+    // keep the button label in sync with language changes and form reset
+    var lt = document.getElementById("langToggle");
+    if (lt) lt.addEventListener("click", function () { setTimeout(render, 0); });
+    if (sel.form) sel.form.addEventListener("reset", function () { setTimeout(render, 0); });
+    render();
+  });
+})();

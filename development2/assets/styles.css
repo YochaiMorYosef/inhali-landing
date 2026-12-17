@@ -689,3 +689,21 @@ html[lang="he"] #problem .ptitle{font-size:clamp(1.55rem,3.6vw,3rem)}
 /* ---- 2026 logo ---- */
 .foot{background:#0B1418}
 .foot__in img{background:none;padding:0;border-radius:0;height:76px;filter:none}
+
+/* ---- custom dropdown (contact form) ---- */
+.dd{position:relative}
+.dd__btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:16px;text-align:start;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.dd__btn.is-empty .dd__val{color:var(--muted)}
+.dd__btn:hover{border-color:#cfc6bf}
+.dd__btn:focus-visible,.dd.is-open .dd__btn{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-l)}
+.dd__chev{flex:none;width:9px;height:9px;margin-inline-end:4px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.dd.is-open .dd__chev{transform:translateY(2px) rotate(-135deg)}
+.dd__list{list-style:none;position:absolute;z-index:20;top:calc(100% + 6px);inset-inline:0;margin:0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -16px rgba(14,42,51,.35);display:none;max-height:260px;overflow:auto}
+.dd.is-open .dd__list{display:block;animation:ddIn .14s ease-out}
+.dd__list:focus{outline:none}
+.dd__list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:10px;cursor:pointer;font-size:.98rem;color:var(--ink)}
+.dd__list li.is-active{background:var(--teal-l)}
+.dd__list li[aria-selected=true]{font-weight:600;color:var(--teal-d)}
+.dd__list li[aria-selected=true]::after{content:"";width:6px;height:11px;border-right:2px solid var(--teal-d);border-bottom:2px solid var(--teal-d);transform:rotate(45deg);margin-inline-end:4px}
+@keyframes ddIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dd.is-open .dd__list{animation:none}}

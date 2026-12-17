@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InhaliMed · Lollipop: a smarter approach to inhalation therapy</title>
+<meta name="description" content="InhaliMed is developing Lollipop, a miniature, hands-free electronic nebulizer that synchronizes medication delivery with natural breathing.">
+<meta property="og:title" content="InhaliMed · Every breath counts">
+<meta property="og:description" content="Meet Lollipop. A smarter approach to inhalation therapy.">
+<meta property="og:image" content="/assets/img/hero-poster.jpg">
+<link rel="icon" href="/assets/img/inhali-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/development2/assets/styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="#top" class="nav__logo" aria-label="Inhali home"><img src="/assets/img/inhali-logo.png" alt="Inhali" width="437" height="226"></a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#problem" data-i18n="nav.problem">Problem</a>
+      <a href="#product" data-i18n="nav.product">Lollipop</a>
+      <a href="#technology" data-i18n="nav.tech">Technology</a>
+      <a href="#market" data-i18n="nav.market">Market</a>
+      <a href="#team" data-i18n="nav.team">Founders</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="lang" id="langToggle" type="button" aria-label="Switch language"><span data-l="en">EN</span><span data-l="he">HEB</span></button>
+      <a href="#contact" class="btn btn--sm btn--coral" data-i18n="nav.talk">Let’s Talk</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1-2. HERO + PRODUCT FILM -->
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+  <div class="wrap hero__in">
+    <div class="hero__copy reveal">
+      <span class="pill" data-i18n="hero.pill">Medical device · Asthma &amp; COPD</span>
+      <h1 class="hero__title" data-i18n-html="hero.title">Every <em>breath</em> counts.</h1>
+      <p class="hero__sub" data-i18n-html="hero.sub">Meet Lollipop. <span>A smarter approach to inhalation therapy.</span></p>
+      <p class="hero__lede" data-i18n="hero.lede">A miniature, hands-free electronic nebulizer designed to synchronize medication delivery with natural breathing — making inhalation therapy simpler, more precise and easier to integrate into everyday life.</p>
+      <div class="hero__cta">
+        <a href="#team" class="btn btn--coral" data-i18n="hero.cta">Meet the Founders</a>
+      </div>
+    </div>
+    <div class="hero__media reveal">
+      <div class="film">
+        <video class="film__loop" autoplay muted loop playsinline preload="metadata" poster="/assets/img/hero-poster.jpg">
+          <source src="/assets/video/hero-loop.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="film__play js-film" aria-label="Play full film">
+          <span class="film__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="film__label" data-i18n="hero.film">Play the 90-second film</span>
+        </button>
+      </div>
+      <div class="hero__device" aria-hidden="true">
+        <div class="dev dev--fill" data-fit="hero">
+          <img src="/assets/img/lolli2-top-mint.webp" alt="" width="771" height="470">
+          <div class="dev__scr"><canvas class="js-screen" width="600" height="600"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. KEY METRICS & TRUST -->
+  <div class="wrap">
+    <ul class="stats reveal">
+      <li><b><span class="count" data-to="44">44</span>M+</b><span data-i18n="stats.1">U.S. asthma &amp; COPD patients</span></li>
+      <li><b>$<span class="count" data-to="900">900</span>M</b><span data-i18n="stats.2">Global nebulizer market</span></li>
+      <li><b>$<span class="count" data-to="1">1</span>M</b><span data-i18n="stats.3">Pre-seed funding</span></li>
+      <li><b class="stats__word" data-i18n="stats.4t">Functional prototype</b><span data-i18n="stats.4">Successfully developed</span></li>
+    </ul>
+    <div class="trust reveal">
+      <p data-i18n="trust.title">Supported by leading healthcare innovation organizations</p>
+      <div class="trust__logos">
+        <figure><img src="/assets/img/logo-ehv.svg" alt="eHealth Ventures" width="207" height="72"><figcaption data-i18n="trust.ehv">Incubator</figcaption></figure>
+        <figure><img src="/assets/img/logo-leumit-start.png" alt="Leumit Start, Leumit Health Care" width="190" height="90"><figcaption data-i18n="trust.leumit">Innovation support</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. THE PROBLEM -->
+<section class="sec sec--cream" id="problem">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="tag tag--coral" data-i18n="problem.tag">The problem</span>
+      <h2 data-i18n-html="problem.title">Outdated technology. <em class="coral">Unnecessary complexity.</em></h2>
+      <p data-i18n="problem.lede">Despite significant advances in medicine, many conventional inhalation devices remain outdated, cumbersome and difficult to use correctly, particularly for children.</p>
+    </header>
+    <div class="problem">
+      <div class="problem__pics problem__pics--cap reveal">
+        <figure><img src="/assets/img/problem-spacer.webp" alt="Child using an inhaler with a bulky spacer" loading="lazy" width="600" height="660"><figcaption><b data-i18n="problem.inhaler">Inhaler</b><span data-i18n="problem.inhalerYear">1960s technology</span></figcaption></figure>
+        <figure><img src="/assets/img/problem-nebulizer.webp" alt="Child wearing a nebulizer face mask" loading="lazy" width="600" height="660"><figcaption><b data-i18n="problem.neb">Nebulizer</b><span data-i18n="problem.nebYear">1990s technology</span></figcaption></figure>
+      </div>
+      <div>
+        <ul class="pains pains--num reveal">
+          <li><i>1</i><div><b data-i18n="pain.1t">Complex and outdated treatment routines</b><span data-i18n="pain.1d">Face masks, bulky spacers and manual press-and-inhale coordination make daily treatment hard to get right.</span></div></li>
+          <li><i>2</i><div><b data-i18n="pain.2t">Inconsistent medication delivery</b><span data-i18n="pain.2d">The dose that reaches the lungs depends on technique, breathing and device, so it varies from one treatment to the next.</span></div></li>
+          <li><i>3</i><div><b data-i18n="pain.3t">Poor treatment adherence</b><span data-i18n="pain.3d">Cumbersome devices lead patients to skip steps or sessions, which reduces treatment effectiveness.</span></div></li>
+        </ul>
+        <p class="problem__sum reveal" data-i18n="problem.sum">Lollipop introduces a fundamentally different approach, combining intelligent automation, precision engineering and intuitive design.</p>
+      </div>
+    </div>
+    <div class="bigstats reveal">
+      <div><b>&lt;<span class="count" data-to="20">20</span>%</b><span data-i18n="big.1">of the medication reaches the lungs with today’s devices</span></div>
+      <div><b>&lt;<span class="count" data-to="20">20</span>%</b><span data-i18n="big.2">of patients use a spacer as their protocol requires</span></div>
+    </div>
+    <p class="srcnote reveal" data-i18n="big.note">Figures as cited in company materials. References available on request.</p>
+  </div>
+</section>
+
+<!-- 5-6. MEET LOLLIPOP + FEATURES -->
+<section class="sec" id="product">
+  <div class="wrap">
+    <header class="sec__head center reveal">
+      <span class="tag tag--teal" data-i18n="product.tag">The solution</span>
+      <h2 data-i18n-html="product.title">Meet <em class="teal">Lollipop.</em><span class="sub">The next generation of inhalation therapy.</span></h2>
+      <div class="product__intro" data-i18n-html="product.lede"><p>Lollipop is an innovative, miniature electronic nebulizer designed for direct intraoral use, eliminating the need for face masks or manual coordination.</p><p>The device combines precise medication delivery, advanced sensor technology and an intuitive, child-friendly ergonomic design.</p><p>Its intelligent sensor system automatically synchronizes medication delivery with the user’s natural breathing pattern, aiming to provide consistent dosing, simplify the treatment experience and improve long-term treatment adherence.</p><p class="product__motto">Designed around people. Engineered for precision.</p></div>
+    </header>
+    <div class="product product--v2">
+      <div class="product__stage reveal">
+        <div class="stage">
+          <span class="stage__ring" aria-hidden="true"></span>
+          <div class="dev" id="dev" data-fit="stage">
+            <img id="deviceImg" src="/assets/img/lolli2-top-mint.webp" alt="Lollipop inhaler, industrial design render" width="771" height="470">
+            <div class="dev__scr"><canvas id="devScreen" class="js-screen" width="600" height="600" aria-hidden="true"></canvas></div>
+          </div>
+          <button type="button" class="dev__hit" id="devHit" aria-label="Press and hold to inhale"></button>
+        </div>
+        <p class="dev__hint" id="devHint" data-i18n="dev.hint">Press &amp; hold the device to inhale</p>
+        <div class="swatches" role="group" aria-label="Device color">
+          <button type="button" class="sw sw--mint is-on" data-src="/assets/img/lolli2-top-mint.webp" aria-label="Mint"></button>
+          <button type="button" class="sw sw--white" data-src="/assets/img/lolli2-top-white.webp" aria-label="Pearl white"></button>
+          <button type="button" class="sw sw--lavender" data-src="/assets/img/lolli2-top-lavender.webp" aria-label="Lavender"></button>
+        </div>
+      </div>
+      <ul class="feat4">
+        <li class="reveal"><span class="feat4__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6c0 4 6 12 6 12s6-8 6-12a6 6 0 0 0-6-6z"/><circle cx="12" cy="9" r="2"/></svg></span><h3 data-i18n="f.1t">Hands-Free Design</h3><p data-i18n="f.1d">Intuitive, mask-free inhalation designed for children and adults.</p></li>
+        <li class="reveal"><span class="feat4__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg></span><h3 data-i18n="f.2t">Intelligent Sensor Technology</h3><p data-i18n="f.2d">Automatic synchronization of medication delivery with natural breathing.</p></li>
+        <li class="reveal"><span class="feat4__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><h3 data-i18n="f.3t">Precision Dosing</h3><p data-i18n="f.3d">Device-controlled medication delivery designed for precision and consistency.</p></li>
+        <li class="reveal"><span class="feat4__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><h3 data-i18n="f.4t">Modular Platform</h3><p data-i18n="f.4d">Replaceable cartridges designed to support multiple applications and future product formats.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7. INTERACTIVE BREATHING SIMULATION -->
+<section class="sec sec--cream simsec" id="simulation">
+  <div class="wrap">
+    <header class="sec__head center reveal">
+      <span class="tag tag--teal" data-i18n="sim.tag">Interactive demo</span>
+      <h2 data-i18n="sim.h2">Technology that works with every breath.</h2>
+      <p data-i18n="sim.lede">Explore how Lollipop’s sensor-based technology is designed to synchronize medication delivery with natural inhalation.</p>
+    </header>
+    <div class="sim sim--v2 reveal" id="sim">
+      <div class="sim__top">
+        <div class="sim__modes" role="group" aria-label="Device">
+          <button type="button" class="is-on" data-mode="lolli" aria-pressed="true" data-i18n="sim.m1">Lollipop</button>
+          <button type="button" data-mode="std" aria-pressed="false" data-i18n="sim.m2">Conventional inhaler</button>
+        </div>
+        <p class="sim__how" data-i18n="sim.how">The line shows breathing. Colored marks show when medicine is released.</p>
+      </div>
+      <canvas id="simCanvas" role="img" aria-label="Live chart of airflow over time with medicine release marked below"></canvas>
+      <div class="sim__legend">
+        <span class="lg lg--air" data-i18n="sim.lAir">Breathing</span>
+        <span class="lg lg--dose" data-i18n="sim.lDose">Released while inhaling</span>
+        <span class="lg lg--waste" data-i18n="sim.lWaste">Released off the breath</span>
+      </div>
+      <div class="sim__row">
+        <div class="sim__lungs"><canvas id="simLungs" aria-hidden="true"></canvas></div>
+        <div class="sim__meters">
+          <div class="meter"><div class="meter__top"><span data-i18n="sim.lungs">Reaching the lungs</span><b id="simLung">0%</b></div><div class="meter__bar"><i id="simLungBar"></i></div></div>
+          <div class="meter meter--lost"><div class="meter__top"><span data-i18n="sim.lost">Lost in mouth, throat &amp; air</span><b id="simLost">0%</b></div><div class="meter__bar"><i id="simLostBar"></i></div></div>
+          <button type="button" class="hold" id="simHold"><span class="hold__dot" aria-hidden="true"></span><span data-i18n="sim.hold">Press &amp; hold to inhale</span></button>
+          <p class="sim__status" id="simStatus" aria-live="polite"></p>
+        </div>
+      </div>
+      <details class="sim__adv">
+        <summary data-i18n="sim.adv">Advanced controls</summary>
+        <div class="sim__ctrl">
+          <label class="range"><span><span data-i18n="sim.rate">Breathing rate</span> <output id="simRateOut">20</output> <span data-i18n="sim.bpm">/ min</span></span>
+            <input type="range" id="simRate" min="12" max="40" value="20"></label>
+          <label class="check"><input type="checkbox" id="simIrr"><span data-i18n="sim.irr">Irregular, child-like breathing</span></label>
+        </div>
+      </details>
+      <p class="sim__note" data-i18n="sim.note">Illustrative simulation based on company estimates (over 30% lung delivery with Lollipop, under 20% with standard devices). Not clinical data.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. COMPETITIVE ADVANTAGE -->
+<section class="sec" id="advantage">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="tag tag--coral" data-i18n="cmp.tag">Competitive advantage</span>
+      <h2 data-i18n-html="cmp.title">A fundamentally <em class="coral">different approach.</em></h2>
+      <p data-i18n="cmp.lede">Conventional home nebulizers and inhalers still rely on masks, spacers or manual coordination. Lollipop rethinks the experience at every step.</p>
+    </header>
+    <div class="cmp cmp--v2">
+      <div class="cmp__head reveal"><span data-i18n="cmp.h1">Conventional nebulizers &amp; inhalers</span><span data-i18n="cmp.h2">Lollipop</span></div>
+      <div class="cmp__row reveal"><span class="cmp__old" data-i18n="cmp.1a">Cumbersome face mask or spacer required</span><span class="cmp__new" data-i18n="cmp.1b">No mask, no spacer: held in the mouth</span></div>
+      <div class="cmp__row reveal"><span class="cmp__old" data-i18n="cmp.2a">Patient must coordinate press and breath</span><span class="cmp__new" data-i18n="cmp.2b">Sensors release the dose automatically</span></div>
+      <div class="cmp__row reveal"><span class="cmp__old" data-i18n="cmp.3a">Dose varies with technique, from use to use</span><span class="cmp__new" data-i18n="cmp.3b">Device-controlled, consistent dosing</span></div>
+      <div class="cmp__row reveal"><span class="cmp__old" data-i18n="cmp.4a">Outdated, clinical devices patients avoid</span><span class="cmp__new" data-i18n="cmp.4b">A modern design people want to use</span></div>
+      <div class="cmp__row reveal"><span class="cmp__old" data-i18n="cmp.5a">No record of what was actually taken</span><span class="cmp__new" data-i18n="cmp.5b">Every dose tracked for patients and clinicians</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. TECHNOLOGY, AI & CONNECTED HEALTHCARE -->
+<section class="sec sec--teal how" id="technology">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="tag tag--light" data-i18n="tech.tag">Technology &amp; AI</span>
+      <h2 data-i18n="tech.title">Beyond inhalation. Intelligent healthcare.</h2>
+      <p data-i18n="tech.lede">Lollipop’s intelligent sensor-based platform creates opportunities beyond medication delivery. By combining breathing data, treatment patterns and AI-powered insights, the platform has the potential to support personalized healthcare, treatment adherence monitoring and future predictive capabilities.</p>
+    </header>
+    <div class="how__kit reveal">
+      <figure class="case"><img src="/assets/img/kit-case-v2.webp" alt="Lollipop device in its travel case" loading="lazy"><figcaption data-i18n="how.kit1">Travel kit: pocket-size, for life on the move</figcaption></figure>
+      <figure><img src="/assets/img/kit-cartridges.webp" alt="Tray of replaceable cartridges" loading="lazy"><figcaption data-i18n="how.kit2">Replaceable cartridges: one device, many formats</figcaption></figure>
+      <figure class="light"><img src="/assets/img/ai-model.webp" alt="Diagram of sensor data feeding a machine-learning model" loading="lazy"><figcaption data-i18n="how.kit3">Sensor data opens the door to AI prediction of exacerbations</figcaption></figure>
+    </div>
+    <div class="techcols reveal">
+      <div class="techcol">
+        <span class="techcol__tag" data-i18n="tech.nowTag">Built into the platform</span>
+        <ul>
+          <li data-i18n="tech.n1">Smart breath sensors</li>
+          <li data-i18n="tech.n2">Dose tracking (eHealth)</li>
+          <li data-i18n="tech.n3">Treatment adherence monitoring</li>
+          <li data-i18n="tech.n4">Connected healthcare</li>
+        </ul>
+      </div>
+      <div class="techcol techcol--future">
+        <span class="techcol__tag" data-i18n="tech.futTag">Future opportunities</span>
+        <ul>
+          <li data-i18n="tech.f1">AI-powered, sensor-driven insights</li>
+          <li data-i18n="tech.f2">Predictive healthcare, such as early warning of exacerbations</li>
+          <li data-i18n="tech.f3">Personalized treatment support</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tech__motto reveal" data-i18n="tech.motto">From smarter treatment to smarter healthcare.</p>
+  </div>
+</section>
+
+<!-- 10. MARKET OPPORTUNITY -->
+<section class="sec sec--cream" id="market">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="tag tag--coral" data-i18n="market.tag">Market opportunity</span>
+      <h2 data-i18n-html="market.title">A focused market entry. <em class="coral">A scalable vision.</em></h2>
+      <p data-i18n="market.lede">Lollipop is designed to enter the global home nebulizer market, addressing significant challenges in usability, medication delivery and treatment adherence. InhaliMed’s modular technology platform creates opportunities for future expansion into additional inhalation therapy markets, connected healthcare and pharmaceutical partnerships.</p>
+    </header>
+    <div class="phases">
+      <div class="phase reveal">
+        <span class="phase__n">1</span>
+        <h3 data-i18n="mk.1t">Initial market</h3>
+        <ul>
+          <li data-i18n="mk.1a">Global nebulizer market</li>
+          <li data-i18n="mk.1b">Home healthcare</li>
+          <li data-i18n="mk.1c">Asthma and COPD patients</li>
+          <li data-i18n="mk.1d">Direct-to-consumer and pharmacy distribution</li>
+        </ul>
+      </div>
+      <span class="phases__arrow" aria-hidden="true">→</span>
+      <div class="phase phase--future reveal">
+        <span class="phase__n">2</span>
+        <h3 data-i18n="mk.2t">Future expansion</h3>
+        <ul>
+          <li data-i18n="mk.2a">Additional inhaled medication delivery formats, including the wider inhaler market</li>
+          <li data-i18n="mk.2b">Pre-filled cartridges</li>
+          <li data-i18n="mk.2c">Pharmaceutical partnerships</li>
+          <li data-i18n="mk.2d">Connected healthcare</li>
+          <li data-i18n="mk.2e">AI-powered healthcare capabilities</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. BUSINESS MODEL -->
+<section class="sec" id="business">
+  <div class="wrap">
+    <header class="sec__head center reveal">
+      <span class="tag tag--teal" data-i18n="biz.tag">Business model</span>
+      <h2 data-i18n-html="biz.title">A device people keep, <em class="teal">cartridges they reorder.</em></h2>
+    </header>
+    <div class="bizeq reveal" role="img" aria-label="Electronic device plus replaceable cartridges equals a recurring revenue opportunity">
+      <div class="bizeq__item"><img src="/assets/img/lolli2-side-mint.webp" alt="" loading="lazy"><span data-i18n="eq.1">Electronic device</span></div>
+      <span class="bizeq__op">+</span>
+      <div class="bizeq__item"><img class="is-photo" src="/assets/img/kit-cartridges.webp" alt="" loading="lazy"><span data-i18n="eq.2">Replaceable cartridges</span></div>
+      <span class="bizeq__op">=</span>
+      <div class="bizeq__item bizeq__item--res"><span class="bizeq__loop" aria-hidden="true">↻</span><span data-i18n="eq.3">Recurring revenue opportunity</span></div>
+    </div>
+    <div class="biz2">
+      <div class="biz2__card reveal"><h3 data-i18n="biz.1t">Initial commercial model</h3><p data-i18n="biz.1d">Direct-to-consumer sales and pharmacy distribution, supported by recurring cartridge purchases.</p></div>
+      <div class="biz2__card biz2__card--future reveal"><h3 data-i18n="biz.2t">Future commercial opportunities</h3><p data-i18n="biz.2d">Pre-filled cartridges, pharmaceutical partnerships, licensing and strategic collaborations.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. TRACTION & ROADMAP -->
+<section class="sec sec--cream" id="roadmap">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="tag tag--coral" data-i18n="road.tag">Traction &amp; roadmap</span>
+      <h2 data-i18n="road.title">From innovation to commercialization.</h2>
+    </header>
+    <div class="traction">
+      <div class="traction__done reveal">
+        <h3 data-i18n="tr.title">Achieved so far</h3>
+        <ul>
+          <li data-i18n="tr.1">$1M pre-seed funding</li>
+          <li data-i18n="tr.2">Functional prototype developed</li>
+          <li data-i18n="tr.3">Patent applications filed</li>
+          <li data-i18n="tr.4">eHealth Ventures incubator</li>
+          <li data-i18n="tr.5">Leumit Health Care innovation support</li>
+          <li data-i18n="tr.6">MVP design freeze</li>
+        </ul>
+      </div>
+      <div class="traction__next reveal">
+        <h3 data-i18n="tr.next">Planned milestones</h3>
+        <ol class="road road--3">
+          <li class="now"><b>2026</b><h3 data-i18n="road.1t">Clinical proof of concept</h3><p data-i18n="road.1d">In progress</p><span class="here" data-i18n="road.here">We are here</span></li>
+          <li><b>2027</b><h3 data-i18n="road.2t">Targeted FDA 510(k) clearance</h3><p data-i18n="road.2d">Planned</p></li>
+          <li><b>2028</b><h3 data-i18n="road.3t">Planned sales launch</h3><p data-i18n="road.3d">Israel &amp; the U.S.</p></li>
+        </ol>
+        <p class="srcnote" data-i18n="road.note">Future milestones are planned targets, not commitments, and depend on regulatory review.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. MEET THE FOUNDERS -->
+<section class="sec" id="team">
+  <div class="wrap">
+    <header class="sec__head center reveal">
+      <span class="tag tag--teal" data-i18n="team.tag">Meet the founders</span>
+      <h2 data-i18n="team.title">Experienced founders. Proven MedTech expertise.</h2>
+    </header>
+    <div class="team team--v2">
+      <article class="person reveal">
+        <img src="/assets/img/team-oron.webp" alt="Dr. Oron Zachar" width="500" height="500" loading="lazy">
+        <div>
+          <h3 data-i18n="team.1n">Dr. Oron Zachar</h3>
+          <span class="role" data-i18n="team.1r">Co-founder &amp; CEO</span>
+          <p data-i18n="team.1d">PhD in Physics from UCLA, with extensive experience in medical device development, regulatory processes, clinical trials and a successful IP exit. Holder of more than 20 granted patents.</p>
+          <div class="logos"><img src="/assets/img/logo-ucla.png" alt="UCLA"><img src="/assets/img/logo-biovo.png" alt="Biovo Technologies"></div>
+        </div>
+      </article>
+      <article class="person reveal">
+        <img src="/assets/img/team-eizik.webp" alt="Eizik Amar" width="500" height="500" loading="lazy">
+        <div>
+          <h3 data-i18n="team.2n">Eizik Amar</h3>
+          <span class="role" data-i18n="team.2r">Co-founder, COO &amp; VP Engineering</span>
+          <p data-i18n="team.2d">Experienced medical device executive with expertise in product development, engineering, manufacturing and regulatory processes, from concept to commercialization.</p>
+          <div class="logos"><img src="/assets/img/logo-fize.png" alt="FIZE Medical"><img src="/assets/img/logo-biovo.png" alt="Biovo Technologies"></div>
+        </div>
+      </article>
+    </div>
+    <div class="team__cta reveal"><a href="#contact" class="btn btn--coral" data-i18n="team.cta">Connect with the Founders</a></div>
+  </div>
+</section>
+
+<!-- 14. LET'S TALK -->
+<section class="sec invest" id="contact">
+  <div class="wrap">
+    <div class="invest__card talk reveal">
+      <div class="talk__copy">
+        <span class="tag tag--light" data-i18n="ct.tag">Let’s talk</span>
+        <h2 data-i18n="ct.title">The future of inhalation starts with a conversation.</h2>
+        <p data-i18n="ct.lede">Interested in our technology, investment opportunity or strategic partnerships? We’d love to hear from you.</p>
+        <p class="talk__mail"><span data-i18n="ct.mail">Prefer email?</span> <a href="mailto:oron@inhalimed.com">oron@inhalimed.com</a></p>
+      </div>
+      <form class="lead" id="leadForm" novalidate>
+        <div class="lead__f">
+          <label for="lfName"><span data-i18n="fm.name">Full name</span> <abbr title="required">*</abbr></label>
+          <input id="lfName" name="full_name" type="text" autocomplete="name" required maxlength="120">
+          <small class="lead__err" data-err="full_name"></small>
+        </div>
+        <div class="lead__f">
+          <label for="lfEmail"><span data-i18n="fm.email">Email address</span> <abbr title="required">*</abbr></label>
+          <input id="lfEmail" name="email" type="email" autocomplete="email" required maxlength="200" dir="ltr">
+          <small class="lead__err" data-err="email"></small>
+        </div>
+        <div class="lead__f">
+          <label for="lfPhone"><span data-i18n="fm.phone">Phone number</span> <em data-i18n="fm.opt">(optional)</em></label>
+          <input id="lfPhone" name="phone" type="tel" autocomplete="tel" maxlength="40" dir="ltr">
+          <small class="lead__err" data-err="phone"></small>
+        </div>
+        <div class="lead__f">
+          <label for="lfInt"><span data-i18n="fm.int">I’m interested in</span> <em data-i18n="fm.opt2">(optional)</em></label>
+          <select id="lfInt" name="interest">
+            <option value="" data-i18n="fm.choose">Choose…</option>
+            <option value="investment" data-i18n="fm.o1">Investment opportunities</option>
+            <option value="partnership" data-i18n="fm.o2">Strategic partnerships</option>
+            <option value="learn_more" data-i18n="fm.o3">Learning more</option>
+          </select>
+        </div>
+        <div class="lead__hp" aria-hidden="true"><label for="lfWeb">Website</label><input id="lfWeb" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <label class="lead__consent"><input type="checkbox" id="lfConsent" name="consent" required><span data-i18n="fm.consent">I agree that InhaliMed may store these details and contact me about my inquiry. We do not share your details with third parties.</span></label>
+        <small class="lead__err" data-err="consent"></small>
+        <button type="submit" class="btn btn--coral btn--lg lead__btn" data-i18n="fm.submit">Let’s Start a Conversation</button>
+        <p class="lead__sub" data-i18n="fm.below">Connect directly with the founding team.</p>
+        <p class="lead__msg" id="leadMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<a href="#contact" class="talkfab" id="talkFab" data-i18n="nav.talk">Let’s Talk</a>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <img src="/assets/img/inhali-logo.png" alt="Inhali" width="437" height="226">
+      <p data-i18n="foot.co">Inhalimed Ltd. · Tel Aviv, Israel</p>
+      <p><a href="mailto:oron@inhalimed.com">oron@inhalimed.com</a> · <a href="https://www.inhalimed.com/" target="_blank" rel="noopener">inhalimed.com</a></p>
+    </div>
+    <p class="foot__legal" data-i18n="foot.legal">Lollipop is an investigational device in development and has not been cleared or approved by the FDA or any other regulator. This page is for information only. Statements about the future, including market sizes, timelines and regulatory paths, are forward-looking and may not occur.</p>
+  </div>
+  <div class="wrap foot__bot">© 2026 Inhalimed Ltd.</div>
+</footer>
+
+<!-- FILM MODAL -->
+<dialog class="modal" id="filmModal" aria-label="Lollipop film">
+  <button type="button" class="modal__x" id="filmClose" aria-label="Close">×</button>
+  <video id="filmVideo" controls playsinline preload="none" poster="/assets/img/hero-poster.jpg">
+    <source src="/assets/video/lollipop-film.mp4" type="video/mp4">
+  </video>
+</dialog>
+
+<script src="/development2/assets/i18n.js"></script>
+<script src="/development2/assets/main.js"></script>
+<script src="/development2/assets/screen.js"></script>
+<script src="/development2/assets/sim.js"></script>
+<script src="/development2/assets/lead.js"></script>
+</body>
+</html>

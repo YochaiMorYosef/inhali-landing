@@ -635,3 +635,42 @@ html[dir="rtl"] .lead input[dir=ltr]{text-align:right}
   .sec{padding:76px 0}
   .stats b.stats__word{font-size:1.1rem}
 }
+
+/* ---- Problem section: compact, even photo cards (development2 only) ---- */
+#problem{padding:88px 0}
+#problem .sec__head{margin-bottom:40px}
+#problem .problem{align-items:center;gap:36px}
+#problem .problem__pics{gap:16px;align-items:start}
+#problem .problem__pics figure:nth-child(2){margin-top:0}
+#problem .problem__pics figure{display:flex;flex-direction:column;height:auto}
+#problem .problem__pics img{display:block;width:100%;height:340px;aspect-ratio:auto;object-fit:cover;flex:none}
+#problem .problem__pics figure:nth-child(1) img{object-position:30% 50%}
+#problem .problem__pics figure:nth-child(2) img{object-position:88% 50%}
+#problem .problem__pics figcaption{min-height:62px;padding:11px 14px}
+#problem .bigstats{margin-top:40px}
+@media (max-width:1000px){
+  #problem .problem{gap:20px}
+  #problem .problem__pics img{height:300px}
+}
+@media (max-width:620px){
+  #problem{padding:64px 0}
+  #problem .sec__head{margin-bottom:28px}
+  #problem .problem{gap:16px}
+  #problem .problem__pics{gap:14px}
+  #problem .problem__pics img{height:auto;aspect-ratio:3/4;max-height:240px;min-height:200px}
+  #problem .problem__pics figure:nth-child(2) img{object-position:74% 50%}
+  #problem .problem__pics figcaption{min-height:56px;padding:9px 12px;font-size:.92rem}
+  #problem .problem__pics figcaption span{font-size:.78rem}
+  #problem .problem__sum{margin-top:16px}
+  #problem .bigstats{margin-top:28px}
+}
+#problem .problem{align-items:start}
+#problem .pains{gap:12px}
+#problem .pains li{padding:16px 18px}
+#problem .bigstats div{padding:24px 28px}
+@media (max-width:620px){
+  #problem .pains{gap:10px}
+  #problem .pains li{padding:14px 16px;gap:12px}
+  #problem .bigstats{gap:12px}
+  #problem .bigstats div{padding:18px 20px;gap:16px}
+}

@@ -24,7 +24,7 @@ window.I18N_HE = {
   "trust.leumit": "תמיכה בחדשנות",
 
   "problem.tag": "הבעיה",
-  "problem.title": "טכנולוגיה מיושנת. <em class=\"coral\">מורכבות מיותרת.</em>",
+  "problem.title": "<span class=\"ptitle__a\">טכנולוגיה מיושנת –</span> <em class=\"coral ptitle__b\">מורכבות מיותרת</em>",
   "problem.lede": "למרות ההתקדמות המשמעותית ברפואה, מכשירי שאיפה קונבנציונליים רבים נותרו מיושנים, מסורבלים וקשים לשימוש נכון, במיוחד עבור ילדים.",
   "problem.inhaler": "משאף",
   "problem.inhalerYear": "טכנולוגיה משנות ה-60",

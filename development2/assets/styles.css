@@ -674,3 +674,14 @@ html[dir="rtl"] .lead input[dir=ltr]{text-align:right}
   #problem .bigstats{gap:12px}
   #problem .bigstats div{padding:18px 20px;gap:16px}
 }
+
+/* ---- Problem heading: one line where it fits, otherwise a clean break between the two halves ---- */
+#problem .sec__head{max-width:none}
+#problem .sec__head p{max-width:720px}
+#problem .ptitle{font-size:clamp(1.3rem,3.3vw,2.75rem);line-height:1.15;text-wrap:balance}
+#problem .ptitle__a,#problem .ptitle__b{white-space:nowrap}
+html[lang="he"] #problem .ptitle{font-size:clamp(1.55rem,3.6vw,3rem)}
+@media (max-width:620px){
+  #problem .ptitle{font-size:clamp(1.3rem,6.6vw,1.75rem)}
+  html[lang="he"] #problem .ptitle{font-size:clamp(1.55rem,7.4vw,2rem)}
+}

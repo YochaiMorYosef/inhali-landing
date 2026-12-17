@@ -687,4 +687,5 @@ html[lang="he"] #problem .ptitle{font-size:clamp(1.55rem,3.6vw,3rem)}
 }
 
 /* ---- 2026 logo ---- */
-.foot__in img{background:#fff;border-radius:14px;padding:8px 14px;height:68px;box-sizing:content-box;filter:none}
+.foot{background:#0B1418}
+.foot__in img{background:none;padding:0;border-radius:0;height:76px;filter:none}
